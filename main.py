@@ -14,23 +14,37 @@ SELECT *
 FROM dbo.TemperatureOverTime
 """
 
+SQL_INSERT = """
+INSERT INTO dbo.TemperatureOvertime (TimeStamp, Temperature)
+OUTPUT INSERTED.Temperature
+Values(?,?)
+"""
 
 
-def get_current_weather() -> dict:
+def get_current_temp() -> tuple[int, float]:
     payload = {'lat': LAT, 'lon': LON, 'appid': APPID}
     r = requests.get(CURRENT_WEATHER_URL, params=payload)
-    return r.json()
+    data = r.json()
+    timestamp = data.get('data')[0]['dt']
+    temp = data.get('data')[0]['temp']
+    return timestamp, temp
 
 def main() -> int:
-    response = get_current_weather()
-
+    timestamp, temp = get_current_temp()
+    
     load_dotenv()
+    
     conn = connect(getenv("SQL_CONNECTION_STRING"))
     cursor = conn.cursor()
+    cursor.execute(SQL_INSERT, [timestamp, temp])
+    conn.commit()
     cursor.execute(SQL_QUERY)
     records = cursor.fetchall()
     for r in records:
         print(f'{r.Id} {r.TimeStamp} {r.Temperature}')
+    cursor.close()
+    conn.close()
+    
     return 0
 
 if __name__ == '__main__':
