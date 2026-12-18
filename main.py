@@ -5,7 +5,7 @@ import requests
 import sched
 import time
 from dotenv import load_dotenv
-from mssql_python import connect
+from mssql_python import OperationalError, connect, InternalError
 
 CURRENT_WEATHER_URL = 'https://api.openweathermap.org/data/4.0/onecall/current'
 LAT = '44.2428'
@@ -24,36 +24,43 @@ Values(?,?)
 
 logger = logging.getLogger(__name__)
 
-def get_current_temp() -> tuple[int, float]:
+def get_current_temp() -> tuple[int, float] | tuple[None, None]:
     payload = {'lat': LAT, 'lon': LON, 'appid': getenv('APPID')}
     try:
+        logging.debug(f'Making get request to {CURRENT_WEATHER_URL}')
         r = requests.get(CURRENT_WEATHER_URL, params=payload, timeout=5)
         r.raise_for_status()
         data = r.json()
         timestamp = data.get('data')[0]['dt']
         temp = data.get('data')[0]['temp']
-    except requests.HTTPError as error:
-        #print(r)
-        print(error)
-    
-    
-    return timestamp, temp
+        return timestamp, temp
+    except (requests.RequestException, LookupError, TypeError) as error:
+        logging.exception(error)
+        return None, None 
 
 def sql_temp_insert(timestamp, temp):
-    conn = connect(getenv("SQL_CONNECTION_STRING"))
-    cursor = conn.cursor()
-    cursor.execute(SQL_INSERT, [timestamp, temp])
-    conn.commit()
-    cursor.execute(SQL_QUERY)
-    records = cursor.fetchall()
-    for r in records:
-        print(f'{r.Id} {r.TimeStamp} {r.Temperature}')
-    cursor.close()
-    conn.close()
+    conn = None
+    cursor = None
+    try:
+       with connect(getenv("SQL_CONNECTION_STRING")) as conn:
+            with conn.cursor() as cursor:
+                cursor.execute(SQL_INSERT, [timestamp, temp])
+                conn.commit()
+                cursor.execute(SQL_QUERY)
+                records = cursor.fetchall()
+                for r in records:
+                    print(f'{r.Id} {r.TimeStamp} {r.Temperature}')
+    except (OperationalError, InternalError) as error:
+        logging.exception(error)
+    
 
 def etl_run():
     timestamp, temp = get_current_temp()
-    sql_temp_insert(timestamp, temp)
+    if timestamp is None or temp is None:
+        logger.error('No data returned from weather api')
+    else:
+        sql_temp_insert(timestamp, temp)
+        
 
 def main() -> int:
     logging.basicConfig(filename='./log/myapp.log', 
