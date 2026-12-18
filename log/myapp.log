@@ -1,0 +1,374 @@
+INFO:root:Starting application and loading envirionment
+INFO:root:Instantiating Scheduler...
+INFO:root:Schedule Delay for 10 Seconds.
+INFO:azure.identity._credentials.environment:No environment configuration found.
+INFO:azure.identity._credentials.managed_identity:ManagedIdentityCredential will use IMDS
+INFO:azure.core.pipeline.policies.http_logging_policy:Request URL: 'http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-01&resource=REDACTED'
+Request method: 'GET'
+Request headers:
+    'x-ms-client-request-id': 'e73e6224-fa7e-11f1-a984-5b08da351ef1'
+    'User-Agent': 'azsdk-python-identity/1.27.1 Python/3.13.9 (macOS-27.2.1-arm64-arm-64bit-Mach-O)'
+No body was attached to the request
+INFO:azure.identity._credentials.chained:DefaultAzureCredential acquired a token from AzureCliCredential
+INFO:root:Schedule Delay for 10 Seconds.
+INFO:azure.identity._internal.decorators:AzureCliCredential.get_token succeeded
+INFO:azure.identity._credentials.default:DefaultAzureCredential acquired a token from AzureCliCredential
+INFO:root:Schedule Delay for 10 Seconds.
+INFO:azure.identity._internal.decorators:AzureCliCredential.get_token succeeded
+INFO:azure.identity._credentials.default:DefaultAzureCredential acquired a token from AzureCliCredential
+INFO:root:Schedule Delay for 10 Seconds.
+INFO:azure.identity._internal.decorators:AzureCliCredential.get_token succeeded
+INFO:azure.identity._credentials.default:DefaultAzureCredential acquired a token from AzureCliCredential
+INFO:root:Schedule Delay for 10 Seconds.
+INFO:azure.identity._internal.decorators:AzureCliCredential.get_token succeeded
+INFO:azure.identity._credentials.default:DefaultAzureCredential acquired a token from AzureCliCredential
+INFO:root:Schedule Delay for 10 Seconds.
+INFO:azure.identity._internal.decorators:AzureCliCredential.get_token succeeded
+INFO:azure.identity._credentials.default:DefaultAzureCredential acquired a token from AzureCliCredential
+INFO:root:Schedule Delay for 10 Seconds.
+INFO:azure.identity._internal.decorators:AzureCliCredential.get_token succeeded
+INFO:azure.identity._credentials.default:DefaultAzureCredential acquired a token from AzureCliCredential
+INFO:root:Schedule Delay for 10 Seconds.
+INFO:azure.identity._internal.decorators:AzureCliCredential.get_token succeeded
+INFO:azure.identity._credentials.default:DefaultAzureCredential acquired a token from AzureCliCredential
+INFO:root:Schedule Delay for 10 Seconds.
+INFO:azure.identity._internal.decorators:AzureCliCredential.get_token succeeded
+INFO:azure.identity._credentials.default:DefaultAzureCredential acquired a token from AzureCliCredential
+INFO:root:Schedule Delay for 10 Seconds.
+INFO:root:Starting application and loading envirionment
+INFO:root:Starting application and loading envirionment
+INFO:azure.identity._credentials.environment:No environment configuration found.
+INFO:azure.identity._credentials.managed_identity:ManagedIdentityCredential will use IMDS
+INFO:azure.core.pipeline.policies.http_logging_policy:Request URL: 'http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-01&resource=REDACTED'
+Request method: 'GET'
+Request headers:
+    'x-ms-client-request-id': 'd1db4b26-fa7f-11f1-93f8-f559b4735bd1'
+    'User-Agent': 'azsdk-python-identity/1.27.1 Python/3.13.9 (macOS-27.2.1-arm64-arm-64bit-Mach-O)'
+No body was attached to the request
+INFO:azure.identity._credentials.chained:DefaultAzureCredential acquired a token from AzureCliCredential
+INFO:azure.identity._internal.decorators:AzureCliCredential.get_token succeeded
+INFO:azure.identity._credentials.default:DefaultAzureCredential acquired a token from AzureCliCredential
+INFO:azure.identity._internal.decorators:AzureCliCredential.get_token succeeded
+INFO:azure.identity._credentials.default:DefaultAzureCredential acquired a token from AzureCliCredential
+INFO:root:Starting application and loading envirionment
+INFO:azure.identity._credentials.environment:No environment configuration found.
+INFO:azure.identity._credentials.managed_identity:ManagedIdentityCredential will use IMDS
+INFO:azure.core.pipeline.policies.http_logging_policy:Request URL: 'http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-01&resource=REDACTED'
+Request method: 'GET'
+Request headers:
+    'x-ms-client-request-id': 'e92a7914-fa7f-11f1-80e4-a354790ff384'
+    'User-Agent': 'azsdk-python-identity/1.27.1 Python/3.13.9 (macOS-27.2.1-arm64-arm-64bit-Mach-O)'
+No body was attached to the request
+INFO:azure.identity._credentials.chained:DefaultAzureCredential acquired a token from AzureCliCredential
+INFO:root:Starting application and loading envirionment
+INFO:root:Schedule Delay for 10 Seconds.
+INFO:root:Starting application and loading envirionment
+INFO:root:Schedule Delay for 10 Seconds.
+INFO:azure.identity._credentials.environment:No environment configuration found.
+INFO:azure.identity._credentials.managed_identity:ManagedIdentityCredential will use IMDS
+INFO:azure.core.pipeline.policies.http_logging_policy:Request URL: 'http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-01&resource=REDACTED'
+Request method: 'GET'
+Request headers:
+    'x-ms-client-request-id': 'f1716e84-fa7f-11f1-aaf4-8502acc8d503'
+    'User-Agent': 'azsdk-python-identity/1.27.1 Python/3.13.9 (macOS-27.2.1-arm64-arm-64bit-Mach-O)'
+No body was attached to the request
+INFO:azure.identity._credentials.chained:DefaultAzureCredential acquired a token from AzureCliCredential
+INFO:root:Schedule Delay for 10 Seconds.
+INFO:azure.identity._internal.decorators:AzureCliCredential.get_token succeeded
+INFO:azure.identity._credentials.default:DefaultAzureCredential acquired a token from AzureCliCredential
+INFO:root:Schedule Delay for 10 Seconds.
+INFO:azure.identity._internal.decorators:AzureCliCredential.get_token succeeded
+INFO:azure.identity._credentials.default:DefaultAzureCredential acquired a token from AzureCliCredential
+INFO:root:Schedule Delay for 10 Seconds.
+INFO:azure.identity._internal.decorators:AzureCliCredential.get_token succeeded
+INFO:azure.identity._credentials.default:DefaultAzureCredential acquired a token from AzureCliCredential
+INFO:root:Schedule Delay for 10 Seconds.
+INFO:azure.identity._internal.decorators:AzureCliCredential.get_token succeeded
+INFO:azure.identity._credentials.default:DefaultAzureCredential acquired a token from AzureCliCredential
+INFO:root:Schedule Delay for 10 Seconds.
+INFO:azure.identity._internal.decorators:AzureCliCredential.get_token succeeded
+INFO:azure.identity._credentials.default:DefaultAzureCredential acquired a token from AzureCliCredential
+INFO:root:Schedule Delay for 10 Seconds.
+INFO:azure.identity._internal.decorators:AzureCliCredential.get_token succeeded
+INFO:azure.identity._credentials.default:DefaultAzureCredential acquired a token from AzureCliCredential
+INFO:root:Schedule Delay for 10 Seconds.
+INFO:azure.identity._internal.decorators:AzureCliCredential.get_token succeeded
+INFO:azure.identity._credentials.default:DefaultAzureCredential acquired a token from AzureCliCredential
+INFO:root:Schedule Delay for 10 Seconds.
+INFO:azure.identity._internal.decorators:AzureCliCredential.get_token succeeded
+INFO:azure.identity._credentials.default:DefaultAzureCredential acquired a token from AzureCliCredential
+INFO:root:Schedule Delay for 10 Seconds.
+2026-12-17 19:13:01 INFO root: Starting application and loading envirionment
+2026-12-17 19:13:01 INFO root: Schedule Delay for 10 Seconds.
+2026-12-17 19:13:12 INFO azure.identity._credentials.environment: No environment configuration found.
+2026-12-17 19:13:12 INFO azure.identity._credentials.managed_identity: ManagedIdentityCredential will use IMDS
+2026-12-17 19:13:12 INFO azure.core.pipeline.policies.http_logging_policy: Request URL: 'http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-01&resource=REDACTED'
+Request method: 'GET'
+Request headers:
+    'x-ms-client-request-id': '31b64f64-fa80-11f1-8662-81756c878f5f'
+    'User-Agent': 'azsdk-python-identity/1.27.1 Python/3.13.9 (macOS-27.2.1-arm64-arm-64bit-Mach-O)'
+No body was attached to the request
+2026-12-17 19:13:13 INFO azure.identity._credentials.chained: DefaultAzureCredential acquired a token from AzureCliCredential
+2026-12-17 19:13:14 INFO root: Schedule Delay for 10 Seconds.
+2026-12-17 19:13:24 INFO azure.identity._internal.decorators: AzureCliCredential.get_token succeeded
+2026-12-17 19:13:24 INFO azure.identity._credentials.default: DefaultAzureCredential acquired a token from AzureCliCredential
+2026-12-17 19:13:25 INFO root: Schedule Delay for 10 Seconds.
+2026-12-17 19:13:35 INFO azure.identity._internal.decorators: AzureCliCredential.get_token succeeded
+2026-12-17 19:13:35 INFO azure.identity._credentials.default: DefaultAzureCredential acquired a token from AzureCliCredential
+2026-12-17 19:13:36 INFO root: Schedule Delay for 10 Seconds.
+2026-12-17 19:13:41 INFO root: Starting application and loading envirionment
+2026-12-17 19:13:41 INFO root: Schedule Delay for 10 Seconds.
+2026-12-17 19:13:52 INFO azure.identity._credentials.environment: No environment configuration found.
+2026-12-17 19:13:52 INFO azure.identity._credentials.managed_identity: ManagedIdentityCredential will use IMDS
+2026-12-17 19:13:52 INFO azure.core.pipeline.policies.http_logging_policy: Request URL: 'http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-01&resource=REDACTED'
+Request method: 'GET'
+Request headers:
+    'x-ms-client-request-id': '497c182c-fa80-11f1-b371-bb67f874ee34'
+    'User-Agent': 'azsdk-python-identity/1.27.1 Python/3.13.9 (macOS-27.2.1-arm64-arm-64bit-Mach-O)'
+No body was attached to the request
+2026-12-17 19:14:02 INFO root: Starting application and loading envirionment
+2026-12-17 19:14:02 DEBUG root: Instantiating Scheduler...
+2026-12-17 19:14:02 INFO root: Schedule Delay for 10 Seconds.
+2026-12-17 19:14:12 DEBUG urllib3.connectionpool: Starting new HTTPS connection (1): api.openweathermap.org:443
+2026-12-17 19:14:13 DEBUG urllib3.connectionpool: https://api.openweathermap.org:443 "GET /data/4.0/onecall/current?lat=44.2428&lon=-88.35928&appid=0fa198b44bc5b2ae2c0ae4a42d052579 HTTP/1.1" 200 408
+2026-12-17 19:14:13 INFO azure.identity._credentials.environment: No environment configuration found.
+2026-12-17 19:14:13 INFO azure.identity._credentials.managed_identity: ManagedIdentityCredential will use IMDS
+2026-12-17 19:14:13 DEBUG azure.identity._internal.decorators: EnvironmentCredential.get_token failed: EnvironmentCredential authentication unavailable. Environment variables are not fully configured.
+Visit https://aka.ms/azsdk/python/identity/environmentcredential/troubleshoot to troubleshoot this issue.
+Traceback (most recent call last):
+  File "/Users/noirhorizon/Documents/Tako Data Logic/api-data-dump-scheduler/.venv/lib/python3.13/site-packages/azure/identity/_internal/decorators.py", line 23, in wrapper
+    token = fn(*args, **kwargs)
+  File "/Users/noirhorizon/Documents/Tako Data Logic/api-data-dump-scheduler/.venv/lib/python3.13/site-packages/azure/identity/_credentials/environment.py", line 155, in get_token
+    raise CredentialUnavailableError(message=message)
+azure.identity._exceptions.CredentialUnavailableError: EnvironmentCredential authentication unavailable. Environment variables are not fully configured.
+Visit https://aka.ms/azsdk/python/identity/environmentcredential/troubleshoot to troubleshoot this issue.
+2026-12-17 19:14:13 INFO azure.core.pipeline.policies.http_logging_policy: Request URL: 'http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-01&resource=REDACTED'
+Request method: 'GET'
+Request headers:
+    'x-ms-client-request-id': '56011caa-fa80-11f1-8991-8925b1d1ded6'
+    'User-Agent': 'azsdk-python-identity/1.27.1 Python/3.13.9 (macOS-27.2.1-arm64-arm-64bit-Mach-O)'
+No body was attached to the request
+2026-12-17 19:14:13 DEBUG urllib3.connectionpool: Starting new HTTP connection (1): 169.254.169.254:80
+2026-12-17 19:14:14 DEBUG azure.identity._internal.msal_managed_identity_client: ImdsCredential.get_token failed: ManagedIdentityCredential authentication unavailable, no response from the IMDS endpoint.
+Traceback (most recent call last):
+  File "/Users/noirhorizon/Documents/Tako Data Logic/api-data-dump-scheduler/.venv/lib/python3.13/site-packages/azure/identity/_credentials/imds.py", line 112, in _request_token
+    client.request_token(*scopes, connection_timeout=1, retry_total=0)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/noirhorizon/Documents/Tako Data Logic/api-data-dump-scheduler/.venv/lib/python3.13/site-packages/azure/identity/_internal/managed_identity_client.py", line 161, in request_token
+    response = self._pipeline.run(request, retry_on_methods=[request.method], **kwargs)
+  File "/Users/noirhorizon/Documents/Tako Data Logic/api-data-dump-scheduler/.venv/lib/python3.13/site-packages/azure/core/pipeline/_base.py", line 242, in run
+    return first_node.send(pipeline_request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/noirhorizon/Documents/Tako Data Logic/api-data-dump-scheduler/.venv/lib/python3.13/site-packages/azure/core/pipeline/_base.py", line 98, in send
+    response = self.next.send(request)
+  File "/Users/noirhorizon/Documents/Tako Data Logic/api-data-dump-scheduler/.venv/lib/python3.13/site-packages/azure/core/pipeline/_base.py", line 98, in send
+    response = self.next.send(request)
+  File "/Users/noirhorizon/Documents/Tako Data Logic/api-data-dump-scheduler/.venv/lib/python3.13/site-packages/azure/core/pipeline/_base.py", line 98, in send
+    response = self.next.send(request)
+  [Previous line repeated 2 more times]
+  File "/Users/noirhorizon/Documents/Tako Data Logic/api-data-dump-scheduler/.venv/lib/python3.13/site-packages/azure/core/pipeline/policies/_retry.py", line 567, in send
+    raise err
+  File "/Users/noirhorizon/Documents/Tako Data Logic/api-data-dump-scheduler/.venv/lib/python3.13/site-packages/azure/core/pipeline/policies/_retry.py", line 545, in send
+    response = self.next.send(request)
+  File "/Users/noirhorizon/Documents/Tako Data Logic/api-data-dump-scheduler/.venv/lib/python3.13/site-packages/azure/core/pipeline/_base.py", line 98, in send
+    response = self.next.send(request)
+  File "/Users/noirhorizon/Documents/Tako Data Logic/api-data-dump-scheduler/.venv/lib/python3.13/site-packages/azure/core/pipeline/_base.py", line 98, in send
+    response = self.next.send(request)
+  File "/Users/noirhorizon/Documents/Tako Data Logic/api-data-dump-scheduler/.venv/lib/python3.13/site-packages/azure/core/pipeline/_base.py", line 98, in send
+    response = self.next.send(request)
+  [Previous line repeated 1 more time]
+  File "/Users/noirhorizon/Documents/Tako Data Logic/api-data-dump-scheduler/.venv/lib/python3.13/site-packages/azure/core/pipeline/_base.py", line 130, in send
+    self._sender.send(request.http_request, **request.context.options),
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/noirhorizon/Documents/Tako Data Logic/api-data-dump-scheduler/.venv/lib/python3.13/site-packages/azure/core/pipeline/transport/_requests_basic.py", line 428, in send
+    raise error
+azure.core.exceptions.ServiceRequestTimeoutError: (<HTTPConnection(host='169.254.169.254', port=80) at 0x10a53ae40>, 'Connection to 169.254.169.254 timed out. (connect timeout=1)')
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/noirhorizon/Documents/Tako Data Logic/api-data-dump-scheduler/.venv/lib/python3.13/site-packages/azure/identity/_internal/msal_managed_identity_client.py", line 166, in _get_token_base
+    token = self._request_token(*scopes, claims=claims, tenant_id=tenant_id, enable_cae=enable_cae, **kwargs)
+  File "/Users/noirhorizon/Documents/Tako Data Logic/api-data-dump-scheduler/.venv/lib/python3.13/site-packages/azure/identity/_credentials/imds.py", line 122, in _request_token
+    raise CredentialUnavailableError(error_message) from ex
+azure.identity._exceptions.CredentialUnavailableError: ManagedIdentityCredential authentication unavailable, no response from the IMDS endpoint.
+2026-12-17 19:14:14 DEBUG azure.identity._internal.decorators: ManagedIdentityCredential.get_token failed: ManagedIdentityCredential authentication unavailable, no response from the IMDS endpoint.
+Traceback (most recent call last):
+  File "/Users/noirhorizon/Documents/Tako Data Logic/api-data-dump-scheduler/.venv/lib/python3.13/site-packages/azure/identity/_credentials/imds.py", line 112, in _request_token
+    client.request_token(*scopes, connection_timeout=1, retry_total=0)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/noirhorizon/Documents/Tako Data Logic/api-data-dump-scheduler/.venv/lib/python3.13/site-packages/azure/identity/_internal/managed_identity_client.py", line 161, in request_token
+    response = self._pipeline.run(request, retry_on_methods=[request.method], **kwargs)
+  File "/Users/noirhorizon/Documents/Tako Data Logic/api-data-dump-scheduler/.venv/lib/python3.13/site-packages/azure/core/pipeline/_base.py", line 242, in run
+    return first_node.send(pipeline_request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/noirhorizon/Documents/Tako Data Logic/api-data-dump-scheduler/.venv/lib/python3.13/site-packages/azure/core/pipeline/_base.py", line 98, in send
+    response = self.next.send(request)
+  File "/Users/noirhorizon/Documents/Tako Data Logic/api-data-dump-scheduler/.venv/lib/python3.13/site-packages/azure/core/pipeline/_base.py", line 98, in send
+    response = self.next.send(request)
+  File "/Users/noirhorizon/Documents/Tako Data Logic/api-data-dump-scheduler/.venv/lib/python3.13/site-packages/azure/core/pipeline/_base.py", line 98, in send
+    response = self.next.send(request)
+  [Previous line repeated 2 more times]
+  File "/Users/noirhorizon/Documents/Tako Data Logic/api-data-dump-scheduler/.venv/lib/python3.13/site-packages/azure/core/pipeline/policies/_retry.py", line 567, in send
+    raise err
+  File "/Users/noirhorizon/Documents/Tako Data Logic/api-data-dump-scheduler/.venv/lib/python3.13/site-packages/azure/core/pipeline/policies/_retry.py", line 545, in send
+    response = self.next.send(request)
+  File "/Users/noirhorizon/Documents/Tako Data Logic/api-data-dump-scheduler/.venv/lib/python3.13/site-packages/azure/core/pipeline/_base.py", line 98, in send
+    response = self.next.send(request)
+  File "/Users/noirhorizon/Documents/Tako Data Logic/api-data-dump-scheduler/.venv/lib/python3.13/site-packages/azure/core/pipeline/_base.py", line 98, in send
+    response = self.next.send(request)
+  File "/Users/noirhorizon/Documents/Tako Data Logic/api-data-dump-scheduler/.venv/lib/python3.13/site-packages/azure/core/pipeline/_base.py", line 98, in send
+    response = self.next.send(request)
+  [Previous line repeated 1 more time]
+  File "/Users/noirhorizon/Documents/Tako Data Logic/api-data-dump-scheduler/.venv/lib/python3.13/site-packages/azure/core/pipeline/_base.py", line 130, in send
+    self._sender.send(request.http_request, **request.context.options),
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/noirhorizon/Documents/Tako Data Logic/api-data-dump-scheduler/.venv/lib/python3.13/site-packages/azure/core/pipeline/transport/_requests_basic.py", line 428, in send
+    raise error
+azure.core.exceptions.ServiceRequestTimeoutError: (<HTTPConnection(host='169.254.169.254', port=80) at 0x10a53ae40>, 'Connection to 169.254.169.254 timed out. (connect timeout=1)')
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/noirhorizon/Documents/Tako Data Logic/api-data-dump-scheduler/.venv/lib/python3.13/site-packages/azure/identity/_internal/decorators.py", line 23, in wrapper
+    token = fn(*args, **kwargs)
+  File "/Users/noirhorizon/Documents/Tako Data Logic/api-data-dump-scheduler/.venv/lib/python3.13/site-packages/azure/identity/_credentials/managed_identity.py", line 193, in get_token
+    return cast(TokenCredential, self._credential).get_token(*scopes, claims=claims, tenant_id=tenant_id, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/noirhorizon/Documents/Tako Data Logic/api-data-dump-scheduler/.venv/lib/python3.13/site-packages/azure/identity/_internal/msal_managed_identity_client.py", line 125, in get_token
+    token_info = self._get_token_base(*scopes, options=options, base_method_name="get_token", **kwargs)
+  File "/Users/noirhorizon/Documents/Tako Data Logic/api-data-dump-scheduler/.venv/lib/python3.13/site-packages/azure/identity/_internal/msal_managed_identity_client.py", line 166, in _get_token_base
+    token = self._request_token(*scopes, claims=claims, tenant_id=tenant_id, enable_cae=enable_cae, **kwargs)
+  File "/Users/noirhorizon/Documents/Tako Data Logic/api-data-dump-scheduler/.venv/lib/python3.13/site-packages/azure/identity/_credentials/imds.py", line 122, in _request_token
+    raise CredentialUnavailableError(error_message) from ex
+azure.identity._exceptions.CredentialUnavailableError: ManagedIdentityCredential authentication unavailable, no response from the IMDS endpoint.
+2026-12-17 19:14:14 DEBUG azure.identity._internal.decorators: SharedTokenCacheCredential.get_token failed: SharedTokenCacheCredential authentication unavailable. No accounts were found in the cache.
+Traceback (most recent call last):
+  File "/Users/noirhorizon/Documents/Tako Data Logic/api-data-dump-scheduler/.venv/lib/python3.13/site-packages/azure/identity/_internal/decorators.py", line 23, in wrapper
+    token = fn(*args, **kwargs)
+  File "/Users/noirhorizon/Documents/Tako Data Logic/api-data-dump-scheduler/.venv/lib/python3.13/site-packages/azure/identity/_credentials/shared_cache.py", line 85, in get_token
+    return cast(TokenCredential, self._credential).get_token(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        *scopes, claims=claims, tenant_id=tenant_id, enable_cae=enable_cae, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/noirhorizon/Documents/Tako Data Logic/api-data-dump-scheduler/.venv/lib/python3.13/site-packages/azure/identity/_credentials/shared_cache.py", line 152, in get_token
+    token_info = self._get_token_base(*scopes, options=options, base_method_name="get_token", **kwargs)
+  File "/Users/noirhorizon/Documents/Tako Data Logic/api-data-dump-scheduler/.venv/lib/python3.13/site-packages/azure/identity/_credentials/shared_cache.py", line 186, in _get_token_base
+    account = self._get_account(self._username, self._tenant_id, is_cae=is_cae)
+  File "/Users/noirhorizon/Documents/Tako Data Logic/api-data-dump-scheduler/.venv/lib/python3.13/site-packages/azure/identity/_internal/decorators.py", line 75, in wrapper
+    return fn(*args, **kwargs)
+  File "/Users/noirhorizon/Documents/Tako Data Logic/api-data-dump-scheduler/.venv/lib/python3.13/site-packages/azure/identity/_internal/shared_token_cache.py", line 209, in _get_account
+    raise CredentialUnavailableError(message=NO_ACCOUNTS)
+azure.identity._exceptions.CredentialUnavailableError: SharedTokenCacheCredential authentication unavailable. No accounts were found in the cache.
+2026-12-17 19:14:14 DEBUG azure.identity._internal.decorators: VisualStudioCodeCredential.get_token failed: VisualStudioCodeCredential requires the 'azure-identity-broker' package to be installed. You must also ensure you have the Azure Resources extension installed and have signed in to Azure via Visual Studio Code.
+Traceback (most recent call last):
+  File "/Users/noirhorizon/Documents/Tako Data Logic/api-data-dump-scheduler/.venv/lib/python3.13/site-packages/azure/identity/_internal/decorators.py", line 23, in wrapper
+    token = fn(*args, **kwargs)
+  File "/Users/noirhorizon/Documents/Tako Data Logic/api-data-dump-scheduler/.venv/lib/python3.13/site-packages/azure/identity/_credentials/vscode.py", line 211, in get_token
+    raise CredentialUnavailableError(message=self._unavailable_message)
+azure.identity._exceptions.CredentialUnavailableError: VisualStudioCodeCredential requires the 'azure-identity-broker' package to be installed. You must also ensure you have the Azure Resources extension installed and have signed in to Azure via Visual Studio Code.
+2026-12-17 19:14:14 DEBUG azure.identity._credentials.azure_cli: Executing subprocess with the following arguments ['/opt/homebrew/bin/az', 'account', 'get-access-token', '--output', 'json', '--resource', 'https://database.windows.net']
+2026-12-17 19:14:14 DEBUG azure.identity._internal.decorators: AzureCliCredential.get_token succeeded
+2026-12-17 19:14:14 DEBUG azure.identity._internal.decorators: [Authenticated account] Client ID: 04b07795-8ddb-461a-bbee-02f9e1bf7b46. Tenant ID: d3af80b7-aff6-4bd4-9292-a2567deae587. User Principal Name: unavailableUpn. Object ID (user): 245046f7-5338-44a2-9125-e42e84a82632
+2026-12-17 19:14:14 INFO azure.identity._credentials.chained: DefaultAzureCredential acquired a token from AzureCliCredential
+2026-12-17 19:14:15 INFO root: Schedule Delay for 10 Seconds.
+2026-12-17 19:14:25 DEBUG urllib3.connectionpool: Starting new HTTPS connection (1): api.openweathermap.org:443
+2026-12-17 19:14:25 DEBUG urllib3.connectionpool: https://api.openweathermap.org:443 "GET /data/4.0/onecall/current?lat=44.2428&lon=-88.35928&appid=0fa198b44bc5b2ae2c0ae4a42d052579 HTTP/1.1" 200 408
+2026-12-17 19:14:25 DEBUG azure.identity._credentials.azure_cli: Executing subprocess with the following arguments ['/opt/homebrew/bin/az', 'account', 'get-access-token', '--output', 'json', '--resource', 'https://database.windows.net']
+2026-12-17 19:14:25 INFO azure.identity._internal.decorators: AzureCliCredential.get_token succeeded
+2026-12-17 19:14:25 DEBUG azure.identity._internal.decorators: [Authenticated account] Client ID: 04b07795-8ddb-461a-bbee-02f9e1bf7b46. Tenant ID: d3af80b7-aff6-4bd4-9292-a2567deae587. User Principal Name: unavailableUpn. Object ID (user): 245046f7-5338-44a2-9125-e42e84a82632
+2026-12-17 19:14:25 INFO azure.identity._credentials.default: DefaultAzureCredential acquired a token from AzureCliCredential
+2026-12-17 19:14:26 INFO root: Schedule Delay for 10 Seconds.
+2026-12-17 19:14:36 DEBUG urllib3.connectionpool: Starting new HTTPS connection (1): api.openweathermap.org:443
+2026-12-17 19:14:36 DEBUG urllib3.connectionpool: https://api.openweathermap.org:443 "GET /data/4.0/onecall/current?lat=44.2428&lon=-88.35928&appid=0fa198b44bc5b2ae2c0ae4a42d052579 HTTP/1.1" 200 408
+2026-12-17 19:14:36 DEBUG azure.identity._credentials.azure_cli: Executing subprocess with the following arguments ['/opt/homebrew/bin/az', 'account', 'get-access-token', '--output', 'json', '--resource', 'https://database.windows.net']
+2026-12-17 19:14:36 INFO azure.identity._internal.decorators: AzureCliCredential.get_token succeeded
+2026-12-17 19:14:36 DEBUG azure.identity._internal.decorators: [Authenticated account] Client ID: 04b07795-8ddb-461a-bbee-02f9e1bf7b46. Tenant ID: d3af80b7-aff6-4bd4-9292-a2567deae587. User Principal Name: unavailableUpn. Object ID (user): 245046f7-5338-44a2-9125-e42e84a82632
+2026-12-17 19:14:36 INFO azure.identity._credentials.default: DefaultAzureCredential acquired a token from AzureCliCredential
+2026-12-17 19:14:37 INFO root: Schedule Delay for 10 Seconds.
+2026-12-17 19:14:47 DEBUG urllib3.connectionpool: Starting new HTTPS connection (1): api.openweathermap.org:443
+2026-12-17 19:14:47 DEBUG urllib3.connectionpool: https://api.openweathermap.org:443 "GET /data/4.0/onecall/current?lat=44.2428&lon=-88.35928&appid=0fa198b44bc5b2ae2c0ae4a42d052579 HTTP/1.1" 200 408
+2026-12-17 19:14:47 DEBUG azure.identity._credentials.azure_cli: Executing subprocess with the following arguments ['/opt/homebrew/bin/az', 'account', 'get-access-token', '--output', 'json', '--resource', 'https://database.windows.net']
+2026-12-17 19:14:47 INFO azure.identity._internal.decorators: AzureCliCredential.get_token succeeded
+2026-12-17 19:14:47 DEBUG azure.identity._internal.decorators: [Authenticated account] Client ID: 04b07795-8ddb-461a-bbee-02f9e1bf7b46. Tenant ID: d3af80b7-aff6-4bd4-9292-a2567deae587. User Principal Name: unavailableUpn. Object ID (user): 245046f7-5338-44a2-9125-e42e84a82632
+2026-12-17 19:14:47 INFO azure.identity._credentials.default: DefaultAzureCredential acquired a token from AzureCliCredential
+2026-12-17 19:14:48 INFO root: Schedule Delay for 10 Seconds.
+2026-12-17 19:14:58 DEBUG urllib3.connectionpool: Starting new HTTPS connection (1): api.openweathermap.org:443
+2026-12-17 19:14:58 DEBUG urllib3.connectionpool: https://api.openweathermap.org:443 "GET /data/4.0/onecall/current?lat=44.2428&lon=-88.35928&appid=0fa198b44bc5b2ae2c0ae4a42d052579 HTTP/1.1" 200 408
+2026-12-17 19:14:58 DEBUG azure.identity._credentials.azure_cli: Executing subprocess with the following arguments ['/opt/homebrew/bin/az', 'account', 'get-access-token', '--output', 'json', '--resource', 'https://database.windows.net']
+2026-12-17 19:14:58 INFO azure.identity._internal.decorators: AzureCliCredential.get_token succeeded
+2026-12-17 19:14:58 DEBUG azure.identity._internal.decorators: [Authenticated account] Client ID: 04b07795-8ddb-461a-bbee-02f9e1bf7b46. Tenant ID: d3af80b7-aff6-4bd4-9292-a2567deae587. User Principal Name: unavailableUpn. Object ID (user): 245046f7-5338-44a2-9125-e42e84a82632
+2026-12-17 19:14:58 INFO azure.identity._credentials.default: DefaultAzureCredential acquired a token from AzureCliCredential
+2026-12-17 19:14:59 INFO root: Schedule Delay for 10 Seconds.
+2026-12-17 19:15:09 DEBUG urllib3.connectionpool: Starting new HTTPS connection (1): api.openweathermap.org:443
+2026-12-17 19:15:09 DEBUG urllib3.connectionpool: https://api.openweathermap.org:443 "GET /data/4.0/onecall/current?lat=44.2428&lon=-88.35928&appid=0fa198b44bc5b2ae2c0ae4a42d052579 HTTP/1.1" 200 408
+2026-12-17 19:15:09 DEBUG azure.identity._credentials.azure_cli: Executing subprocess with the following arguments ['/opt/homebrew/bin/az', 'account', 'get-access-token', '--output', 'json', '--resource', 'https://database.windows.net']
+2026-12-17 19:15:09 INFO azure.identity._internal.decorators: AzureCliCredential.get_token succeeded
+2026-12-17 19:15:09 DEBUG azure.identity._internal.decorators: [Authenticated account] Client ID: 04b07795-8ddb-461a-bbee-02f9e1bf7b46. Tenant ID: d3af80b7-aff6-4bd4-9292-a2567deae587. User Principal Name: unavailableUpn. Object ID (user): 245046f7-5338-44a2-9125-e42e84a82632
+2026-12-17 19:15:09 INFO azure.identity._credentials.default: DefaultAzureCredential acquired a token from AzureCliCredential
+2026-12-17 19:15:10 INFO root: Schedule Delay for 10 Seconds.
+2026-12-17 19:15:20 DEBUG urllib3.connectionpool: Starting new HTTPS connection (1): api.openweathermap.org:443
+2026-12-17 19:15:20 DEBUG urllib3.connectionpool: https://api.openweathermap.org:443 "GET /data/4.0/onecall/current?lat=44.2428&lon=-88.35928&appid=0fa198b44bc5b2ae2c0ae4a42d052579 HTTP/1.1" 200 408
+2026-12-17 19:15:20 DEBUG azure.identity._credentials.azure_cli: Executing subprocess with the following arguments ['/opt/homebrew/bin/az', 'account', 'get-access-token', '--output', 'json', '--resource', 'https://database.windows.net']
+2026-12-17 19:15:20 INFO azure.identity._internal.decorators: AzureCliCredential.get_token succeeded
+2026-12-17 19:15:20 DEBUG azure.identity._internal.decorators: [Authenticated account] Client ID: 04b07795-8ddb-461a-bbee-02f9e1bf7b46. Tenant ID: d3af80b7-aff6-4bd4-9292-a2567deae587. User Principal Name: unavailableUpn. Object ID (user): 245046f7-5338-44a2-9125-e42e84a82632
+2026-12-17 19:15:20 INFO azure.identity._credentials.default: DefaultAzureCredential acquired a token from AzureCliCredential
+2026-12-17 19:15:21 INFO root: Schedule Delay for 10 Seconds.
+2026-12-17 19:15:31 DEBUG urllib3.connectionpool: Starting new HTTPS connection (1): api.openweathermap.org:443
+2026-12-17 19:15:31 DEBUG urllib3.connectionpool: https://api.openweathermap.org:443 "GET /data/4.0/onecall/current?lat=44.2428&lon=-88.35928&appid=0fa198b44bc5b2ae2c0ae4a42d052579 HTTP/1.1" 200 408
+2026-12-17 19:15:31 DEBUG azure.identity._credentials.azure_cli: Executing subprocess with the following arguments ['/opt/homebrew/bin/az', 'account', 'get-access-token', '--output', 'json', '--resource', 'https://database.windows.net']
+2026-12-17 19:15:31 INFO azure.identity._internal.decorators: AzureCliCredential.get_token succeeded
+2026-12-17 19:15:31 DEBUG azure.identity._internal.decorators: [Authenticated account] Client ID: 04b07795-8ddb-461a-bbee-02f9e1bf7b46. Tenant ID: d3af80b7-aff6-4bd4-9292-a2567deae587. User Principal Name: unavailableUpn. Object ID (user): 245046f7-5338-44a2-9125-e42e84a82632
+2026-12-17 19:15:31 INFO azure.identity._credentials.default: DefaultAzureCredential acquired a token from AzureCliCredential
+2026-12-17 19:15:31 INFO root: Schedule Delay for 10 Seconds.
+2026-12-17 19:15:42 DEBUG urllib3.connectionpool: Starting new HTTPS connection (1): api.openweathermap.org:443
+2026-12-17 19:15:42 DEBUG urllib3.connectionpool: https://api.openweathermap.org:443 "GET /data/4.0/onecall/current?lat=44.2428&lon=-88.35928&appid=0fa198b44bc5b2ae2c0ae4a42d052579 HTTP/1.1" 200 408
+2026-12-17 19:15:42 DEBUG azure.identity._credentials.azure_cli: Executing subprocess with the following arguments ['/opt/homebrew/bin/az', 'account', 'get-access-token', '--output', 'json', '--resource', 'https://database.windows.net']
+2026-12-17 19:15:42 INFO azure.identity._internal.decorators: AzureCliCredential.get_token succeeded
+2026-12-17 19:15:42 DEBUG azure.identity._internal.decorators: [Authenticated account] Client ID: 04b07795-8ddb-461a-bbee-02f9e1bf7b46. Tenant ID: d3af80b7-aff6-4bd4-9292-a2567deae587. User Principal Name: unavailableUpn. Object ID (user): 245046f7-5338-44a2-9125-e42e84a82632
+2026-12-17 19:15:42 INFO azure.identity._credentials.default: DefaultAzureCredential acquired a token from AzureCliCredential
+2026-12-17 19:15:42 INFO root: Schedule Delay for 10 Seconds.
+2026-12-17 19:15:52 DEBUG urllib3.connectionpool: Starting new HTTPS connection (1): api.openweathermap.org:443
+2026-12-17 19:15:53 DEBUG urllib3.connectionpool: https://api.openweathermap.org:443 "GET /data/4.0/onecall/current?lat=44.2428&lon=-88.35928&appid=0fa198b44bc5b2ae2c0ae4a42d052579 HTTP/1.1" 200 408
+2026-12-17 19:15:53 DEBUG azure.identity._credentials.azure_cli: Executing subprocess with the following arguments ['/opt/homebrew/bin/az', 'account', 'get-access-token', '--output', 'json', '--resource', 'https://database.windows.net']
+2026-12-17 19:15:53 INFO azure.identity._internal.decorators: AzureCliCredential.get_token succeeded
+2026-12-17 19:15:53 DEBUG azure.identity._internal.decorators: [Authenticated account] Client ID: 04b07795-8ddb-461a-bbee-02f9e1bf7b46. Tenant ID: d3af80b7-aff6-4bd4-9292-a2567deae587. User Principal Name: unavailableUpn. Object ID (user): 245046f7-5338-44a2-9125-e42e84a82632
+2026-12-17 19:15:53 INFO azure.identity._credentials.default: DefaultAzureCredential acquired a token from AzureCliCredential
+2026-12-17 19:15:53 INFO root: Schedule Delay for 10 Seconds.
+2026-12-17 19:16:03 DEBUG urllib3.connectionpool: Starting new HTTPS connection (1): api.openweathermap.org:443
+2026-12-17 19:16:04 DEBUG urllib3.connectionpool: https://api.openweathermap.org:443 "GET /data/4.0/onecall/current?lat=44.2428&lon=-88.35928&appid=0fa198b44bc5b2ae2c0ae4a42d052579 HTTP/1.1" 200 408
+2026-12-17 19:16:04 DEBUG azure.identity._credentials.azure_cli: Executing subprocess with the following arguments ['/opt/homebrew/bin/az', 'account', 'get-access-token', '--output', 'json', '--resource', 'https://database.windows.net']
+2026-12-17 19:16:04 INFO azure.identity._internal.decorators: AzureCliCredential.get_token succeeded
+2026-12-17 19:16:04 DEBUG azure.identity._internal.decorators: [Authenticated account] Client ID: 04b07795-8ddb-461a-bbee-02f9e1bf7b46. Tenant ID: d3af80b7-aff6-4bd4-9292-a2567deae587. User Principal Name: unavailableUpn. Object ID (user): 245046f7-5338-44a2-9125-e42e84a82632
+2026-12-17 19:16:04 INFO azure.identity._credentials.default: DefaultAzureCredential acquired a token from AzureCliCredential
+2026-12-17 19:16:04 INFO root: Schedule Delay for 10 Seconds.
+2026-12-17 19:16:14 DEBUG urllib3.connectionpool: Starting new HTTPS connection (1): api.openweathermap.org:443
+2026-12-17 19:16:14 DEBUG urllib3.connectionpool: https://api.openweathermap.org:443 "GET /data/4.0/onecall/current?lat=44.2428&lon=-88.35928&appid=0fa198b44bc5b2ae2c0ae4a42d052579 HTTP/1.1" 200 408
+2026-12-17 19:16:14 DEBUG azure.identity._credentials.azure_cli: Executing subprocess with the following arguments ['/opt/homebrew/bin/az', 'account', 'get-access-token', '--output', 'json', '--resource', 'https://database.windows.net']
+2026-12-17 19:16:15 INFO azure.identity._internal.decorators: AzureCliCredential.get_token succeeded
+2026-12-17 19:16:15 DEBUG azure.identity._internal.decorators: [Authenticated account] Client ID: 04b07795-8ddb-461a-bbee-02f9e1bf7b46. Tenant ID: d3af80b7-aff6-4bd4-9292-a2567deae587. User Principal Name: unavailableUpn. Object ID (user): 245046f7-5338-44a2-9125-e42e84a82632
+2026-12-17 19:16:15 INFO azure.identity._credentials.default: DefaultAzureCredential acquired a token from AzureCliCredential
+2026-12-17 19:16:15 INFO root: Schedule Delay for 10 Seconds.
+2026-12-17 19:16:25 DEBUG urllib3.connectionpool: Starting new HTTPS connection (1): api.openweathermap.org:443
+2026-12-17 19:16:25 DEBUG urllib3.connectionpool: https://api.openweathermap.org:443 "GET /data/4.0/onecall/current?lat=44.2428&lon=-88.35928&appid=0fa198b44bc5b2ae2c0ae4a42d052579 HTTP/1.1" 200 408
+2026-12-17 19:16:25 DEBUG azure.identity._credentials.azure_cli: Executing subprocess with the following arguments ['/opt/homebrew/bin/az', 'account', 'get-access-token', '--output', 'json', '--resource', 'https://database.windows.net']
+2026-12-17 19:16:26 INFO azure.identity._internal.decorators: AzureCliCredential.get_token succeeded
+2026-12-17 19:16:26 DEBUG azure.identity._internal.decorators: [Authenticated account] Client ID: 04b07795-8ddb-461a-bbee-02f9e1bf7b46. Tenant ID: d3af80b7-aff6-4bd4-9292-a2567deae587. User Principal Name: unavailableUpn. Object ID (user): 245046f7-5338-44a2-9125-e42e84a82632
+2026-12-17 19:16:26 INFO azure.identity._credentials.default: DefaultAzureCredential acquired a token from AzureCliCredential
+2026-12-17 19:16:26 INFO root: Schedule Delay for 10 Seconds.
+2026-12-17 19:16:36 DEBUG urllib3.connectionpool: Starting new HTTPS connection (1): api.openweathermap.org:443
+2026-12-17 19:16:36 DEBUG urllib3.connectionpool: https://api.openweathermap.org:443 "GET /data/4.0/onecall/current?lat=44.2428&lon=-88.35928&appid=0fa198b44bc5b2ae2c0ae4a42d052579 HTTP/1.1" 200 408
+2026-12-17 19:16:36 DEBUG azure.identity._credentials.azure_cli: Executing subprocess with the following arguments ['/opt/homebrew/bin/az', 'account', 'get-access-token', '--output', 'json', '--resource', 'https://database.windows.net']
+2026-12-17 19:16:36 INFO azure.identity._internal.decorators: AzureCliCredential.get_token succeeded
+2026-12-17 19:16:36 DEBUG azure.identity._internal.decorators: [Authenticated account] Client ID: 04b07795-8ddb-461a-bbee-02f9e1bf7b46. Tenant ID: d3af80b7-aff6-4bd4-9292-a2567deae587. User Principal Name: unavailableUpn. Object ID (user): 245046f7-5338-44a2-9125-e42e84a82632
+2026-12-17 19:16:36 INFO azure.identity._credentials.default: DefaultAzureCredential acquired a token from AzureCliCredential
+2026-12-17 19:16:37 INFO root: Schedule Delay for 10 Seconds.
+2026-12-17 19:16:47 DEBUG urllib3.connectionpool: Starting new HTTPS connection (1): api.openweathermap.org:443
+2026-12-17 19:16:47 DEBUG urllib3.connectionpool: https://api.openweathermap.org:443 "GET /data/4.0/onecall/current?lat=44.2428&lon=-88.35928&appid=0fa198b44bc5b2ae2c0ae4a42d052579 HTTP/1.1" 200 408
+2026-12-17 19:16:47 DEBUG azure.identity._credentials.azure_cli: Executing subprocess with the following arguments ['/opt/homebrew/bin/az', 'account', 'get-access-token', '--output', 'json', '--resource', 'https://database.windows.net']
+2026-12-17 19:16:47 INFO azure.identity._internal.decorators: AzureCliCredential.get_token succeeded
+2026-12-17 19:16:47 DEBUG azure.identity._internal.decorators: [Authenticated account] Client ID: 04b07795-8ddb-461a-bbee-02f9e1bf7b46. Tenant ID: d3af80b7-aff6-4bd4-9292-a2567deae587. User Principal Name: unavailableUpn. Object ID (user): 245046f7-5338-44a2-9125-e42e84a82632
+2026-12-17 19:16:47 INFO azure.identity._credentials.default: DefaultAzureCredential acquired a token from AzureCliCredential
+2026-12-17 19:16:48 INFO root: Schedule Delay for 10 Seconds.

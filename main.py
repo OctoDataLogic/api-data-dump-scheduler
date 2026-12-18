@@ -1,10 +1,12 @@
 import sys
-import requests
 from os import getenv
+import logging
+import requests
+import sched
+import time
 from dotenv import load_dotenv
 from mssql_python import connect
 
-APPID = '0fa198b44bc5b2ae2c0ae4a42d052579'
 CURRENT_WEATHER_URL = 'https://api.openweathermap.org/data/4.0/onecall/current'
 LAT = '44.2428'
 LON = '-88.35928'
@@ -20,20 +22,24 @@ OUTPUT INSERTED.Temperature
 Values(?,?)
 """
 
+logger = logging.getLogger(__name__)
 
 def get_current_temp() -> tuple[int, float]:
-    payload = {'lat': LAT, 'lon': LON, 'appid': APPID}
-    r = requests.get(CURRENT_WEATHER_URL, params=payload)
-    data = r.json()
-    timestamp = data.get('data')[0]['dt']
-    temp = data.get('data')[0]['temp']
+    payload = {'lat': LAT, 'lon': LON, 'appid': getenv('APPID')}
+    try:
+        r = requests.get(CURRENT_WEATHER_URL, params=payload, timeout=5)
+        r.raise_for_status()
+        data = r.json()
+        timestamp = data.get('data')[0]['dt']
+        temp = data.get('data')[0]['temp']
+    except requests.HTTPError as error:
+        #print(r)
+        print(error)
+    
+    
     return timestamp, temp
 
-def main() -> int:
-    timestamp, temp = get_current_temp()
-    
-    load_dotenv()
-    
+def sql_temp_insert(timestamp, temp):
     conn = connect(getenv("SQL_CONNECTION_STRING"))
     cursor = conn.cursor()
     cursor.execute(SQL_INSERT, [timestamp, temp])
@@ -44,7 +50,26 @@ def main() -> int:
         print(f'{r.Id} {r.TimeStamp} {r.Temperature}')
     cursor.close()
     conn.close()
+
+def etl_run():
+    timestamp, temp = get_current_temp()
+    sql_temp_insert(timestamp, temp)
+
+def main() -> int:
+    logging.basicConfig(filename='./log/myapp.log', 
+                        level=logging.DEBUG, 
+                        format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+                        datefmt="%Y-%m-%d %H:%M:%S",)
     
+    logging.info('Starting application and loading envirionment')
+    load_dotenv()
+    logging.debug('Instantiating Scheduler...')
+    s = sched.scheduler(time.time, time.sleep)
+    while True:
+        logging.info('Schedule Delay for 10 Seconds.')
+        s.enter(10, 1, etl_run) #10 seconds
+        s.run()
+        
     return 0
 
 if __name__ == '__main__':
