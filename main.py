@@ -15,7 +15,7 @@ SQL_QUERY = """
 SELECT *
 FROM dbo.TemperatureOverTime
 """
-
+#Testing origin change
 SQL_INSERT = """
 INSERT INTO dbo.TemperatureOvertime (TimeStamp, Temperature)
 OUTPUT INSERTED.Temperature
