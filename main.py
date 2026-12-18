@@ -21,8 +21,12 @@ INSERT INTO dbo.TemperatureOvertime (TimeStamp, Temperature)
 OUTPUT INSERTED.Temperature
 Values(?,?)
 """
-
+#TODO: create log folder if one doesn't exist
 logger = logging.getLogger(__name__)
+logging.basicConfig(filename='./log/api-data-dump-scheduler.log', 
+                        level=logging.DEBUG, 
+                        format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+                        datefmt="%Y-%m-%d %H:%M:%S",)
 
 def get_current_temp() -> tuple[int, float] | tuple[None, None]:
     payload = {'lat': LAT, 'lon': LON, 'appid': getenv('APPID')}
@@ -63,11 +67,6 @@ def etl_run():
         
 
 def main() -> int:
-    logging.basicConfig(filename='./log/myapp.log', 
-                        level=logging.DEBUG, 
-                        format="%(asctime)s %(levelname)s %(name)s: %(message)s",
-                        datefmt="%Y-%m-%d %H:%M:%S",)
-    
     logger.info('Starting application and loading environment')
     load_dotenv()
     logger.debug('Instantiating Scheduler...')
