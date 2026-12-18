@@ -27,7 +27,7 @@ logger = logging.getLogger(__name__)
 def get_current_temp() -> tuple[int, float] | tuple[None, None]:
     payload = {'lat': LAT, 'lon': LON, 'appid': getenv('APPID')}
     try:
-        logging.debug(f'Making get request to {CURRENT_WEATHER_URL}')
+        logger.debug(f'Making get request to {CURRENT_WEATHER_URL}')
         r = requests.get(CURRENT_WEATHER_URL, params=payload, timeout=5)
         r.raise_for_status()
         data = r.json()
@@ -35,7 +35,7 @@ def get_current_temp() -> tuple[int, float] | tuple[None, None]:
         temp = data.get('data')[0]['temp']
         return timestamp, temp
     except (requests.RequestException, LookupError, TypeError) as error:
-        logging.exception(error)
+        logger.exception(error)
         return None, None 
 
 def sql_temp_insert(timestamp, temp):
@@ -51,7 +51,7 @@ def sql_temp_insert(timestamp, temp):
                 for r in records:
                     print(f'{r.Id} {r.TimeStamp} {r.Temperature}')
     except (OperationalError, InternalError) as error:
-        logging.exception(error)
+        logger.exception(error)
     
 
 def etl_run():
@@ -68,12 +68,12 @@ def main() -> int:
                         format="%(asctime)s %(levelname)s %(name)s: %(message)s",
                         datefmt="%Y-%m-%d %H:%M:%S",)
     
-    logging.info('Starting application and loading envirionment')
+    logger.info('Starting application and loading environment')
     load_dotenv()
-    logging.debug('Instantiating Scheduler...')
+    logger.debug('Instantiating Scheduler...')
     s = sched.scheduler(time.time, time.sleep)
     while True:
-        logging.info('Schedule Delay for 10 Seconds.')
+        logger.info('Schedule Delay for 10 Seconds.')
         s.enter(10, 1, etl_run) #10 seconds
         s.run()
         
