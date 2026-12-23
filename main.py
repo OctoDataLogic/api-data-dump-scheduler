@@ -13,12 +13,12 @@ LON = '-88.35928'
 
 SQL_QUERY = """
 SELECT *
-FROM dbo.TemperatureOverTime
+FROM dbo.weather_observations
 """
 #Testing origin change
 SQL_INSERT = """
-INSERT INTO dbo.TemperatureOvertime (TimeStamp, Temperature)
-OUTPUT INSERTED.Temperature
+INSERT INTO dbo.weather_observations (temperature, observed_at)
+OUTPUT INSERTED.temperature
 Values(?,?)
 """
 #TODO: create log folder if one doesn't exist
@@ -48,12 +48,12 @@ def sql_temp_insert(timestamp, temp):
     try:
        with connect(getenv("SQL_CONNECTION_STRING")) as conn:
             with conn.cursor() as cursor:
-                cursor.execute(SQL_INSERT, [timestamp, temp])
+                cursor.execute(SQL_INSERT, [temp, timestamp])
                 conn.commit()
                 cursor.execute(SQL_QUERY)
                 records = cursor.fetchall()
                 for r in records:
-                    print(f'{r.Id} {r.TimeStamp} {r.Temperature}')
+                    print(f'{r.id} {r.temperature} {r.observed_at}')
     except (OperationalError, InternalError) as error:
         logger.exception(error)
     
