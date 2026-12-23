@@ -1,0 +1,7 @@
+[location]
+lat = '44.26'
+lon = '-88.42'
+
+[end_points]
+current_weather_url = 'https://api.openweathermap.org/data/4.0/onecall/current'
+
