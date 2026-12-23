@@ -4,12 +4,9 @@ import logging
 import requests
 import sched
 import time
+import tomllib
 from dotenv import load_dotenv
 from mssql_python import OperationalError, connect, InternalError
-
-CURRENT_WEATHER_URL = 'https://api.openweathermap.org/data/4.0/onecall/current'
-LAT = '44.2428'
-LON = '-88.35928'
 
 SQL_QUERY = """
 SELECT *
@@ -22,17 +19,18 @@ OUTPUT INSERTED.temperature
 Values(?,?)
 """
 #TODO: create log folder if one doesn't exist
+
 logger = logging.getLogger(__name__)
 logging.basicConfig(filename='./log/api-data-dump-scheduler.log', 
                         level=logging.DEBUG, 
                         format="%(asctime)s %(levelname)s %(name)s: %(message)s",
                         datefmt="%Y-%m-%d %H:%M:%S",)
 
-def get_current_temp() -> tuple[int, float] | tuple[None, None]:
-    payload = {'lat': LAT, 'lon': LON, 'appid': getenv('APPID')}
+def get_current_temp(lat, lon, current_weather_url) -> tuple[int, float] | tuple[None, None]:
+    payload = {'lat': lat, 'lon': lon, 'appid': getenv('APPID')}
     try:
-        logger.debug(f'Making get request to {CURRENT_WEATHER_URL}')
-        r = requests.get(CURRENT_WEATHER_URL, params=payload, timeout=5)
+        logger.debug(f'Making get request to {current_weather_url}')
+        r = requests.get(current_weather_url, params=payload, timeout=5)
         r.raise_for_status()
         data = r.json()
         timestamp = data.get('data')[0]['dt']
@@ -58,8 +56,8 @@ def sql_temp_insert(timestamp, temp):
         logger.exception(error)
     
 
-def etl_run():
-    timestamp, temp = get_current_temp()
+def etl_run(lat, lon, current_weather_url):
+    timestamp, temp = get_current_temp(lat, lon, current_weather_url)
     if timestamp is None or temp is None:
         logger.error('No data returned from weather api')
     else:
@@ -67,15 +65,22 @@ def etl_run():
         
 
 def main() -> int:
+    config = None
+    with open("config.toml", "rb") as f:
+        config = tomllib.load(f)
+        
+    lat = config['location']['lat']
+    lon = config['location']['lon']
+    current_weather_url = config['end_points']['current_weather_url']
+
     logger.info('Starting application and loading environment')
     load_dotenv()
     logger.debug('Instantiating Scheduler...')
     s = sched.scheduler(time.time, time.sleep)
     while True:
         logger.info('Schedule Delay for 10 Seconds.')
-        s.enter(10, 1, etl_run) #10 seconds
+        s.enter(10, 1, etl_run, argument=(lat, lon, current_weather_url)) #10 seconds
         s.run()
-        
     return 0
 
 if __name__ == '__main__':
