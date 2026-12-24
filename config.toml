@@ -1,6 +1,23 @@
-[location]
-lat = '44.26'
-lon = '-88.42'
+[[location]]
+name = 'Appleton'
+
+[location.coor]
+lat=44.26
+lon=-88.42
+
+[[location]]
+name = 'Milwaukee'
+
+[location.coor]
+lat=43.04
+lon=-87.91
+
+[[location]]
+name = 'Madison'
+
+[location.coor]
+lat=43.07
+lon=-89.40
 
 [end_points]
 current_weather_url = 'https://api.openweathermap.org/data/4.0/onecall/current'
