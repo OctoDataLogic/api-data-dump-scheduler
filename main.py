@@ -68,6 +68,7 @@ def sql_temp_insert(timestamp, temp, logger):
                     print(f'{r.id} {r.temperature} {r.observed_at}')
     except (OperationalError, InternalError) as error:
         logger.exception(error)
+        raise
 
 def process_location(location, current_weather_url, logger):
     logger.debug(location['name'], location['coor']['lat'], location['coor']['lon'])
