@@ -36,6 +36,7 @@ def load_config() -> dict:
     return config
 
 def get_current_temp(lat, lon, current_weather_url, logger) -> tuple[int, float] | tuple[None, None]:
+    logger.debug('Start API Call')
     payload = {'lat': lat, 'lon': lon, 'appid': getenv('APPID')}
     try:
         logger.debug(f'Making get request to {current_weather_url}')
@@ -44,12 +45,14 @@ def get_current_temp(lat, lon, current_weather_url, logger) -> tuple[int, float]
         data = r.json()
         timestamp = data.get('data')[0]['dt']
         temp = data.get('data')[0]['temp']
+        logger.debug('End API Call')
         return timestamp, temp
     except (requests.RequestException, LookupError, TypeError) as error:
         logger.exception(error)
         return None, None 
 
 def sql_temp_insert(timestamp, temp, logger):
+    logger.debug('Start Insert')
     conn = None
     cursor = None
     try:
@@ -57,6 +60,7 @@ def sql_temp_insert(timestamp, temp, logger):
             with conn.cursor() as cursor:
                 cursor.execute(SQL_INSERT, [temp, timestamp])
                 conn.commit()
+                logger.debug('End Insert')
                 cursor.execute(SQL_QUERY)
                 records = cursor.fetchall()
                 for r in records:
@@ -65,13 +69,16 @@ def sql_temp_insert(timestamp, temp, logger):
         logger.exception(error)
     
 
-def etl_run(lat, lon, current_weather_url, logger):
-    
-    timestamp, temp = get_current_temp(lat, lon, current_weather_url, logger)
-    if timestamp is None or temp is None:
-        logger.error('No data returned from weather api')
-    else:
-        sql_temp_insert(timestamp, temp, logger)
+def etl_run(locations, current_weather_url, logger):
+
+    for location in locations:
+        logger.debug(location['name'], location['coor']['lat'], location['coor']['lon'])
+        timestamp, temp = get_current_temp(location['coor']['lat'], location['coor']['lon'], current_weather_url, logger)
+        if timestamp is None or temp is None:
+            logger.error('No data returned from weather api')
+        else:
+            logger.debug('Insert Starting...')
+            sql_temp_insert(timestamp, temp, logger)
         
 
 def main() -> int:
@@ -82,10 +89,11 @@ def main() -> int:
     
     logger.debug('Instantiating Scheduler...')
     s = sched.scheduler(time.time, time.sleep)
-    for location in config['location']:
-        logger.info('Schedule Delay for 10 Seconds.')
-        s.enter(10, 1, etl_run, argument=(location['coor']['lat'], location['coor']['lon'], config['end_points']['current_weather_url'], logger)) #10 seconds
-        s.run()
+    print(config['location'])
+    logger.info('Schedule Delay for 10 Seconds.')
+    s.enter(10, 1, etl_run, argument=(config['location'], config['end_points']['current_weather_url'], logger)) #10 seconds
+    s.run()
+
     return 0
 
 if __name__ == '__main__':
