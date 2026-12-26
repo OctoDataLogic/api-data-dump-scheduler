@@ -53,8 +53,36 @@ def etl_run(locations, current_weather_url, logger):
                 logger.error(f'{city["name"]}: {error}')
         
     print("Pipeline completed")
+```
+Absolutely, lovely learning experience. Now this is so much faster. Here's the numbers from what I measured when I was doing one city at a time. I don't understand why it took 2.3 seconds for all of them to be done. The start up time before having threads seems to be less. I thought it would only take .7 seconds to do them all. The more calls I do though, there will be more of and advantage, depending on how many workers I can have running at one time. Will need to investigate.
 
-Absolutely, lovely learning experience.
+#### Timing for 3 cities
+
+**Measured before threads, per city based on time stamps from log**
+
+| Step | Time |
+|---|---|
+| API call | about 200 ms |
+| Connection and insert | about 500 ms |
+| **Total per city** | **about 700 ms** |
+
+**My prediction**
+
+| One at a time | With threads |
+|---|---|
+| 2,100 ms | 700 ms |
+
+**Threaded run, connection and insert only**
+
+| Measurement | Time |
+|---|---|
+| All 3 started | within 7 ms of each other |
+| All 3 ended | within 6 ms of each other |
+| Each one took | about 2.3 seconds |
+| All 3 together took | about 2.3 seconds |
+| One at a time (estimate, 3 x 2.3) | about 6.9 seconds |
+
+いつもありがとうございます！
 
 ## December 17th, 2026
 
