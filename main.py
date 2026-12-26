@@ -81,10 +81,11 @@ def etl_run(locations, current_weather_url, logger):
     #         logger.debug('Insert Starting...')
     #         sql_temp_insert(timestamp, temp, logger)
     with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
-        future1 = {executor.submit(get_current_temp, location['coor']['lat'], location['coor']['long'], logger,  60): location for location in locations}
-        res = future1.values()
-        executor.submit(sql_temp_insert, res., res[1], logger)
-        print("Pipeline completed")
+        future1 = {executor.submit(process_location,
+                                    location, 
+                                    current_weather_url, logger): location for location in locations}
+        #TODO: Error Handling for this. Need to read about it.
+    print("Pipeline completed")
     # for location in locations:
     #     logger.debug(location['name'], location['coor']['lat'], location['coor']['lon'])
     #     timestamp, temp = get_current_temp(location['coor']['lat'], location['coor']['lon'], current_weather_url, logger)
@@ -93,7 +94,16 @@ def etl_run(locations, current_weather_url, logger):
     #     else:
     #         logger.debug('Insert Starting...')
     #         sql_temp_insert(timestamp, temp, logger)
-        
+
+def process_location(location, current_weather_url, logger):
+    logger.debug(location['name'], location['coor']['lat'], location['coor']['lon'])
+    timestamp, temp = get_current_temp(location['coor']['lat'], location['coor']['lon'], current_weather_url, logger)
+    if timestamp is None or temp is None:
+        logger.error('No data returned from weather api')
+    else:
+        logger.debug('Insert Starting...')
+        sql_temp_insert(timestamp, temp, logger)
+
 
 def main() -> int:
     logger = load_logger()
