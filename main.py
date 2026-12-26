@@ -7,6 +7,7 @@ import time
 import tomllib
 from dotenv import load_dotenv
 from mssql_python import OperationalError, connect, InternalError
+import concurrent.futures
 
 SQL_QUERY = """
 SELECT *
@@ -25,8 +26,8 @@ def load_logger() -> logging.Logger:
     logger = logging.getLogger(__name__)
     logging.basicConfig(filename='./log/api-data-dump-scheduler.log', 
                         level=logging.DEBUG, 
-                        format="%(asctime)s %(levelname)s %(name)s: %(message)s",
-                        datefmt="%Y-%m-%d %H:%M:%S",)
+                        format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+                        # datefmt="%Y-%m-%d %H:%M:%S.%f",)
     return logger
 
 def load_config() -> dict:
@@ -71,14 +72,27 @@ def sql_temp_insert(timestamp, temp, logger):
 
 def etl_run(locations, current_weather_url, logger):
 
-    for location in locations:
-        logger.debug(location['name'], location['coor']['lat'], location['coor']['lon'])
-        timestamp, temp = get_current_temp(location['coor']['lat'], location['coor']['lon'], current_weather_url, logger)
-        if timestamp is None or temp is None:
-            logger.error('No data returned from weather api')
-        else:
-            logger.debug('Insert Starting...')
-            sql_temp_insert(timestamp, temp, logger)
+    # for location in locations:
+    #     logger.debug(location['name'], location['coor']['lat'], location['coor']['lon'])
+    #     timestamp, temp = get_current_temp(location['coor']['lat'], location['coor']['lon'], current_weather_url, logger)
+    #     if timestamp is None or temp is None:
+    #         logger.error('No data returned from weather api')
+    #     else:
+    #         logger.debug('Insert Starting...')
+    #         sql_temp_insert(timestamp, temp, logger)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
+        future1 = {executor.submit(get_current_temp, location['coor']['lat'], location['coor']['long'], logger,  60): location for location in locations}
+        res = future1.values()
+        executor.submit(sql_temp_insert, res., res[1], logger)
+        print("Pipeline completed")
+    # for location in locations:
+    #     logger.debug(location['name'], location['coor']['lat'], location['coor']['lon'])
+    #     timestamp, temp = get_current_temp(location['coor']['lat'], location['coor']['lon'], current_weather_url, logger)
+    #     if timestamp is None or temp is None:
+    #         logger.error('No data returned from weather api')
+    #     else:
+    #         logger.debug('Insert Starting...')
+    #         sql_temp_insert(timestamp, temp, logger)
         
 
 def main() -> int:
