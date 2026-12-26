@@ -7,6 +7,7 @@ import time
 import tomllib
 from dotenv import load_dotenv
 from mssql_python import OperationalError, connect, InternalError
+import concurrent.futures
 
 SQL_QUERY = """
 SELECT *
@@ -25,8 +26,8 @@ def load_logger() -> logging.Logger:
     logger = logging.getLogger(__name__)
     logging.basicConfig(filename='./log/api-data-dump-scheduler.log', 
                         level=logging.DEBUG, 
-                        format="%(asctime)s %(levelname)s %(name)s: %(message)s",
-                        datefmt="%Y-%m-%d %H:%M:%S",)
+                        format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+                        # datefmt="%Y-%m-%d %H:%M:%S.%f",)
     return logger
 
 def load_config() -> dict:
@@ -35,7 +36,8 @@ def load_config() -> dict:
         config = tomllib.load(f)
     return config
 
-def get_current_temp(lat, lon, current_weather_url, logger) -> tuple[int, float] | tuple[None, None]:
+def get_current_temp(lat, lon, current_weather_url, logger) -> tuple[int, float]:
+    logger.debug('Start API Call')
     payload = {'lat': lat, 'lon': lon, 'appid': getenv('APPID')}
     try:
         logger.debug(f'Making get request to {current_weather_url}')
@@ -44,12 +46,14 @@ def get_current_temp(lat, lon, current_weather_url, logger) -> tuple[int, float]
         data = r.json()
         timestamp = data.get('data')[0]['dt']
         temp = data.get('data')[0]['temp']
+        logger.debug('End API Call')
         return timestamp, temp
     except (requests.RequestException, LookupError, TypeError) as error:
         logger.exception(error)
-        return None, None 
+        raise
 
 def sql_temp_insert(timestamp, temp, logger):
+    logger.debug('Start Insert')
     conn = None
     cursor = None
     try:
@@ -57,22 +61,47 @@ def sql_temp_insert(timestamp, temp, logger):
             with conn.cursor() as cursor:
                 cursor.execute(SQL_INSERT, [temp, timestamp])
                 conn.commit()
+                logger.debug('End Insert')
                 cursor.execute(SQL_QUERY)
                 records = cursor.fetchall()
                 for r in records:
                     print(f'{r.id} {r.temperature} {r.observed_at}')
     except (OperationalError, InternalError) as error:
         logger.exception(error)
-    
+        raise
 
-def etl_run(lat, lon, current_weather_url, logger):
-    
-    timestamp, temp = get_current_temp(lat, lon, current_weather_url, logger)
-    if timestamp is None or temp is None:
-        logger.error('No data returned from weather api')
-    else:
-        sql_temp_insert(timestamp, temp, logger)
+def process_location(location, current_weather_url, logger):
+    logger.debug(location['name'], location['coor']['lat'], location['coor']['lon'])
+    timestamp, temp = get_current_temp(location['coor']['lat'], location['coor']['lon'], current_weather_url, logger)
+    logger.debug('Insert Starting...')
+    sql_temp_insert(timestamp, temp, logger)    
+
+def etl_run(locations, current_weather_url, logger):
+    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
+        jobs = {executor.submit(process_location,
+                                    location, 
+                                    current_weather_url, logger): 
+                                    location for location in locations}
+        for job, city in jobs.items():
+            try:
+                job.result()
+                logger.info(f'{city['name']} written')
+            except Exception as error:
+                logger.error(f'{city["name"]}: {error}')
         
+    print("Pipeline completed")
+
+    # for location in locations:
+    #     logger.debug(location['name'], location['coor']['lat'], location['coor']['lon'])
+    #     timestamp, temp = get_current_temp(location['coor']['lat'], location['coor']['lon'], current_weather_url, logger)
+    #     if timestamp is None or temp is None:
+    #         logger.error('No data returned from weather api')
+    #     else:
+    #         logger.debug('Insert Starting...')
+    #         sql_temp_insert(timestamp, temp, logger)
+
+
+
 
 def main() -> int:
     logger = load_logger()
@@ -82,10 +111,11 @@ def main() -> int:
     
     logger.debug('Instantiating Scheduler...')
     s = sched.scheduler(time.time, time.sleep)
-    for location in config['location']:
-        logger.info('Schedule Delay for 10 Seconds.')
-        s.enter(10, 1, etl_run, argument=(location['coor']['lat'], location['coor']['lon'], config['end_points']['current_weather_url'], logger)) #10 seconds
-        s.run()
+    print(config['location'])
+    logger.info('Schedule Delay for 10 Seconds.')
+    s.enter(10, 1, etl_run, argument=(config['location'], config['end_points']['current_weather_url'], logger)) #10 seconds
+    s.run()
+
     return 0
 
 if __name__ == '__main__':

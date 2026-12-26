@@ -1,4 +1,61 @@
 # E(T)L Pipeline Learnings
+## December 25th, 2026
+### Tonight's Learning ☕️
+
+#### Overview
+Merry Christmas! I've been slacking on writing these learnings, but tonight is a good one. I've decided to scale out the amount of cities that I want to pull data from to 20. Right now I've been testing with 3. I started off doing them synchronously with a loop, but have moved to async using the concurrent.futures module's class ThreadPoolExecutor. Futures are a like promises in javascript. Its like clame ticket for work that hasn't completed yet. 
+
+I found a couple of good places to learn about how this works 
+- https://towardsdev.com/whats-the-best-way-to-handle-concurrency-in-python-threadpoolexecutor-or-asyncio-85da1be58557
+- https://docs.python.org/3/library/concurrent.futures.html#concurrent.futures.ThreadPoolExecutor
+
+#### Multithreading explaination
+
+In my code, I call it a job. Each city that I want to get and store the current weather is a job. First we'll talk about how I went from synchronous to asyncronous. 
+
+```python
+    #This is the code that I was using to have each cities data be looped through, weather api called and then inserted into SQL.
+    for location in locations:
+        logger.debug(location['name'], location['coor']['lat'], location['coor']['lon'])
+        timestamp, temp = get_current_temp(location['coor']['lat'], location['coor']['lon'], current_weather_url, logger)
+        if timestamp is None or temp is None:
+            logger.error('No data returned from weather api')
+        else:
+            logger.debug('Insert Starting...')
+            sql_temp_insert(timestamp, temp, logger)
+```
+
+The above was in my function called etl_run(). I've been using my function to execute the pipeline. Now that I wanted to change to async. The above had to be turned into its own function. This way each thread does the full ETL for each city from start to finish. If this was split up into API calls and SQL inserts, operations could be executed in the wrong order.
+
+```python
+# Now this will be fed to the ThreadPoolManager
+def process_location(location, current_weather_url, logger):
+    logger.debug(location['name'], location['coor']['lat'], location['coor']['lon'])
+    timestamp, temp = get_current_temp(location['coor']['lat'], location['coor']['lon'], current_weather_url, logger)
+    logger.debug('Insert Starting...')
+    sql_temp_insert(timestamp, temp, logger) 
+```
+
+The following is how the etl_run() changed. It now completely manages the multithreading execution. Esentially, you create a context manager with the ThreadPoolExecuter and use the submit method to tell it what function, and parameters need to be added. I've used a list comprehension to pass all the locations. Currently, there's 3 locations, so 3 jobs where created. Then, a try catch block was created to show if the job was successful or not. There's some other places that I need to add the raise statement so the exception bubbles up to the except block here. Currently, I have one in get_current_temp() and I tested by updating the .toml file to have a bad coordinate. You have to loop through the items of the future(jobs) because we have many jobs, so this will apply to every location.
+
+```python
+def etl_run(locations, current_weather_url, logger):
+    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
+        jobs = {executor.submit(process_location,
+                                    location, 
+                                    current_weather_url, logger): 
+                                    location for location in locations}
+        for job, city in jobs.items():
+            try:
+                job.result()
+                logger.info(f'{city['name']} written')
+            except Exception as error:
+                logger.error(f'{city["name"]}: {error}')
+        
+    print("Pipeline completed")
+
+Absolutely, lovely learning experience.
+
 ## December 17th, 2026
 
 ### Overview
