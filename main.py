@@ -91,18 +91,6 @@ def etl_run(locations, current_weather_url, logger):
         
     print("Pipeline completed")
 
-    # for location in locations:
-    #     logger.debug(location['name'], location['coor']['lat'], location['coor']['lon'])
-    #     timestamp, temp = get_current_temp(location['coor']['lat'], location['coor']['lon'], current_weather_url, logger)
-    #     if timestamp is None or temp is None:
-    #         logger.error('No data returned from weather api')
-    #     else:
-    #         logger.debug('Insert Starting...')
-    #         sql_temp_insert(timestamp, temp, logger)
-
-
-
-
 def main() -> int:
     logger = load_logger()
     config = load_config()
