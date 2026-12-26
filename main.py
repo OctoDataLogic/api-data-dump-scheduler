@@ -36,7 +36,7 @@ def load_config() -> dict:
         config = tomllib.load(f)
     return config
 
-def get_current_temp(lat, lon, current_weather_url, logger) -> tuple[int, float] | tuple[None, None]:
+def get_current_temp(lat, lon, current_weather_url, logger) -> tuple[int, float]:
     logger.debug('Start API Call')
     payload = {'lat': lat, 'lon': lon, 'appid': getenv('APPID')}
     try:
@@ -50,7 +50,7 @@ def get_current_temp(lat, lon, current_weather_url, logger) -> tuple[int, float]
         return timestamp, temp
     except (requests.RequestException, LookupError, TypeError) as error:
         logger.exception(error)
-        return None, None 
+        raise
 
 def sql_temp_insert(timestamp, temp, logger):
     logger.debug('Start Insert')
@@ -68,41 +68,38 @@ def sql_temp_insert(timestamp, temp, logger):
                     print(f'{r.id} {r.temperature} {r.observed_at}')
     except (OperationalError, InternalError) as error:
         logger.exception(error)
-    
-
-def etl_run(locations, current_weather_url, logger):
-
-    # for location in locations:
-    #     logger.debug(location['name'], location['coor']['lat'], location['coor']['lon'])
-    #     timestamp, temp = get_current_temp(location['coor']['lat'], location['coor']['lon'], current_weather_url, logger)
-    #     if timestamp is None or temp is None:
-    #         logger.error('No data returned from weather api')
-    #     else:
-    #         logger.debug('Insert Starting...')
-    #         sql_temp_insert(timestamp, temp, logger)
-    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
-        future1 = {executor.submit(process_location,
-                                    location, 
-                                    current_weather_url, logger): location for location in locations}
-        #TODO: Error Handling for this. Need to read about it.
-    print("Pipeline completed")
-    # for location in locations:
-    #     logger.debug(location['name'], location['coor']['lat'], location['coor']['lon'])
-    #     timestamp, temp = get_current_temp(location['coor']['lat'], location['coor']['lon'], current_weather_url, logger)
-    #     if timestamp is None or temp is None:
-    #         logger.error('No data returned from weather api')
-    #     else:
-    #         logger.debug('Insert Starting...')
-    #         sql_temp_insert(timestamp, temp, logger)
 
 def process_location(location, current_weather_url, logger):
     logger.debug(location['name'], location['coor']['lat'], location['coor']['lon'])
     timestamp, temp = get_current_temp(location['coor']['lat'], location['coor']['lon'], current_weather_url, logger)
-    if timestamp is None or temp is None:
-        logger.error('No data returned from weather api')
-    else:
-        logger.debug('Insert Starting...')
-        sql_temp_insert(timestamp, temp, logger)
+    logger.debug('Insert Starting...')
+    sql_temp_insert(timestamp, temp, logger)    
+
+def etl_run(locations, current_weather_url, logger):
+    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
+        jobs = {executor.submit(process_location,
+                                    location, 
+                                    current_weather_url, logger): 
+                                    location for location in locations}
+        for job, city in jobs.items():
+            try:
+                job.result()
+                logger.info(f'{city['name']} written')
+            except Exception as error:
+                logger.error(f'{city["name"]}: {error}')
+        
+    print("Pipeline completed")
+
+    # for location in locations:
+    #     logger.debug(location['name'], location['coor']['lat'], location['coor']['lon'])
+    #     timestamp, temp = get_current_temp(location['coor']['lat'], location['coor']['lon'], current_weather_url, logger)
+    #     if timestamp is None or temp is None:
+    #         logger.error('No data returned from weather api')
+    #     else:
+    #         logger.debug('Insert Starting...')
+    #         sql_temp_insert(timestamp, temp, logger)
+
+
 
 
 def main() -> int:
