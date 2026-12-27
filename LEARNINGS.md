@@ -1,4 +1,40 @@
 # E(T)L Pipeline Learnings
+
+## December 27th, 2026
+### Tonight's Learning ☕️
+The reason for why my Pipeline was taking so long was discovered. I didn't set anything up for the types of authentication that I'll be using with Azure. In the SQL Connection String I was Authentication=ActiveDirectoryDefault, so I was seeing it go through a lot of connection types that don't apply to this project. 
+
+```python
+#currently working on away to clean this up, but it does exclude the connection #types that I don't need to use during dev and prod. That is if its true that I'll be using ManagedIdentityCredential.
+def az_cred_type(mode) -> DefaultAzureCredential | None:
+    credential = None
+    if (mode == 'dev'):
+        credential = DefaultAzureCredential (
+            exclude_environment_credential=True,
+            exclude_workload_identity_credential=True,
+            exclude_shared_token_cache_credential=True,
+            exclude_visual_studio_code_credential=True,
+            exclude_azure_powershell_credential=True,
+            # exclude_azure_developer_cli_credential=True,
+            exclude_broker_credential=True,
+            exclude_managed_identity_credential=True
+        )
+    elif mode == 'prod':
+        credential = DefaultAzureCredential (
+                    exclude_environment_credential=True,
+                    exclude_workload_identity_credential=True,
+                    exclude_shared_token_cache_credential=True,
+                    exclude_visual_studio_code_credential=True,
+                    exclude_azure_powershell_credential=True,
+                    exclude_azure_developer_cli_credential=True,
+                    exclude_broker_credential=True,
+                    # exclude_managed_identity_credential=True
+                )
+    return credential
+```
+
+Will be working on making this shorter when I refactor. I know there's another way I can manage this that is additive not subscractive. 
+
 ## December 25th, 2026
 ### Tonight's Learning ☕️
 
