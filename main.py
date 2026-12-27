@@ -23,33 +23,9 @@ Values(?,?)
 """
 #TODO: create log folder if one doesn't exist
 
-# def az_cred_type(mode) -> DefaultAzureCredential | None:
-#     credential = None
-#     if (mode == 'dev'):
-#         credential = DefaultAzureCredential (
-#             exclude_environment_credential=True,
-#             exclude_workload_identity_credential=True,
-#             exclude_shared_token_cache_credential=True,
-#             exclude_visual_studio_code_credential=True,
-#             exclude_azure_powershell_credential=True,
-#             # exclude_azure_developer_cli_credential=True,
-#             exclude_broker_credential=True,
-#             exclude_managed_identity_credential=True
-#         )
-#     elif mode == 'prod':
-#         credential = DefaultAzureCredential (
-#                     exclude_environment_credential=True,
-#                     exclude_workload_identity_credential=True,
-#                     exclude_shared_token_cache_credential=True,
-#                     exclude_visual_studio_code_credential=True,
-#                     exclude_azure_powershell_credential=True,
-#                     exclude_azure_developer_cli_credential=True,
-#                     exclude_broker_credential=True,
-#                     # exclude_managed_identity_credential=True
-#                 )
-#     return credential
 
-def az_cred_type(mode, logger) -> ChainedTokenCredential | None:
+
+def az_cred_type(mode) -> ChainedTokenCredential | None:
     credential = None
     if (mode == 'dev'):
         credential = ChainedTokenCredential (
@@ -137,19 +113,23 @@ def etl_run(locations, current_weather_url, credentials, logger):
 
 def main() -> int:
     logger = load_logger()
-    config = load_config()
-    load_dotenv()
-    credentials = az_cred_type(getenv('MODE'), logger)
-    logger.info('Starting application and loading environment')
-    
-    logger.debug('Instantiating Scheduler...')
-    s = sched.scheduler(time.time, time.sleep)
-    print(config['location'])
-    logger.info('Schedule Delay for 10 Seconds.')
-    s.enter(10, 1, etl_run, argument=(config['location'], config['end_points']['current_weather_url'], credentials, logger)) #10 seconds
-    s.run()
+    try:
+        logger.info('Starting application and loading environment')
+        config = load_config()
+        load_dotenv()
+        credentials = az_cred_type(getenv('MODE'))
 
-    return 0
+        logger.debug('Instantiating Scheduler...')
+        s = sched.scheduler(time.time, time.sleep)
+        logger.info('Schedule Delay for 10 Seconds.')
+        logger.debug(config['location'])
+        s.enter(10, 1, etl_run, argument=(config['location'], config['end_points']['current_weather_url'], credentials, logger)) #10 seconds
+        s.run()
+        return 0
+    except Exception:
+        logger.exception('Pipeline Stopped!')
+        return 1
+    
 
 if __name__ == '__main__':
     sys.exit(main())
