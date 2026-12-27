@@ -1,7 +1,7 @@
 # E(T)L Pipeline Learnings
 
 ## December 27th, 2026
-### Tonight's Learning ☕️
+### Last Night's Learning ☕️
 The reason for why my Pipeline was taking so long was discovered. I didn't set anything up for the types of authentication that I'll be using with Azure. In the SQL Connection String I was Authentication=ActiveDirectoryDefault, so I was seeing it go through a lot of connection types that don't apply to this project. 
 
 ```python
@@ -33,7 +33,7 @@ def az_cred_type(mode) -> DefaultAzureCredential | None:
     return credential
 ```
 
-Will be working on making this shorter when I refactor. I know there's another way I can manage this that is additive not subscractive. 
+Will be working on making this shorter when I refactor. I know there's another way I can manage this that is additive not subscractive. My tired brain got in the way on this one. I had a typo when I was debugging for the .env that I have. "MODE" was missing completely and then my getenv() call was spelled "mode". Hoping the sleep helps today. main() holds when the .env gets read, so needed to create the above function so I could pass the credential through each function to sql_temp_insert().
 
 ## December 25th, 2026
 ### Tonight's Learning ☕️
