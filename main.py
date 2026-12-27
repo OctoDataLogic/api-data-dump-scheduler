@@ -7,6 +7,7 @@ import time
 import tomllib
 from dotenv import load_dotenv
 from mssql_python import OperationalError, connect, InternalError
+from azure.identity import DefaultAzureCredential
 import concurrent.futures
 
 SQL_QUERY = """
@@ -21,6 +22,31 @@ Values(?,?)
 """
 #TODO: create log folder if one doesn't exist
 
+def az_cred_type(mode) -> DefaultAzureCredential | None:
+    credential = None
+    if (mode == 'dev'):
+        credential = DefaultAzureCredential (
+            exclude_environment_credential=True,
+            exclude_workload_identity_credential=True,
+            exclude_shared_token_cache_credential=True,
+            exclude_visual_studio_code_credential=True,
+            exclude_azure_powershell_credential=True,
+            # exclude_azure_developer_cli_credential=True,
+            exclude_broker_credential=True,
+            exclude_managed_identity_credential=True
+        )
+    elif mode == 'prod':
+        credential = DefaultAzureCredential (
+                    exclude_environment_credential=True,
+                    exclude_workload_identity_credential=True,
+                    exclude_shared_token_cache_credential=True,
+                    exclude_visual_studio_code_credential=True,
+                    exclude_azure_powershell_credential=True,
+                    exclude_azure_developer_cli_credential=True,
+                    exclude_broker_credential=True,
+                    # exclude_managed_identity_credential=True
+                )
+    return credential
 
 def load_logger() -> logging.Logger:
     logger = logging.getLogger(__name__)
@@ -52,12 +78,12 @@ def get_current_temp(lat, lon, current_weather_url, logger) -> tuple[int, float]
         logger.exception(error)
         raise
 
-def sql_temp_insert(timestamp, temp, logger):
+def sql_temp_insert(timestamp, temp, credentials, logger):
     logger.debug('Start Insert')
     conn = None
     cursor = None
     try:
-       with connect(getenv("SQL_CONNECTION_STRING")) as conn: # type: ignore
+       with connect(getenv("SQL_CONNECTION_STRING"), token_provider=credentials) as conn: # type: ignore
             with conn.cursor() as cursor:
                 cursor.execute(SQL_INSERT, [temp, timestamp])
                 conn.commit()
@@ -70,17 +96,19 @@ def sql_temp_insert(timestamp, temp, logger):
         logger.exception(error)
         raise
 
-def process_location(location, current_weather_url, logger):
+def process_location(location, current_weather_url, credentials, logger):
     logger.debug(location['name'], location['coor']['lat'], location['coor']['lon'])
     timestamp, temp = get_current_temp(location['coor']['lat'], location['coor']['lon'], current_weather_url, logger)
     logger.debug('Insert Starting...')
-    sql_temp_insert(timestamp, temp, logger)    
+    sql_temp_insert(timestamp, temp, credentials, logger)    
 
-def etl_run(locations, current_weather_url, logger):
+def etl_run(locations, current_weather_url, credentials, logger):
     with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
         jobs = {executor.submit(process_location,
                                     location, 
-                                    current_weather_url, logger): 
+                                    current_weather_url,
+                                    credentials,
+                                    logger): 
                                     location for location in locations}
         for job, city in jobs.items():
             try:
@@ -95,13 +123,14 @@ def main() -> int:
     logger = load_logger()
     config = load_config()
     load_dotenv()
+    credentials = az_cred_type(getenv('MODE'))
     logger.info('Starting application and loading environment')
     
     logger.debug('Instantiating Scheduler...')
     s = sched.scheduler(time.time, time.sleep)
     print(config['location'])
     logger.info('Schedule Delay for 10 Seconds.')
-    s.enter(10, 1, etl_run, argument=(config['location'], config['end_points']['current_weather_url'], logger)) #10 seconds
+    s.enter(10, 1, etl_run, argument=(config['location'], config['end_points']['current_weather_url'], credentials, logger)) #10 seconds
     s.run()
 
     return 0
