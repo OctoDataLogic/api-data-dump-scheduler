@@ -2,7 +2,7 @@
 
 ## December 27th, 2026
 ### Last Night's Learning ☕️
-The reason for why my Pipeline was taking so long was discovered. I didn't set anything up for the types of authentication that I'll be using with Azure. In the SQL Connection String I was Authentication=ActiveDirectoryDefault, so I was seeing it go through a lot of connection types that don't apply to this project. 
+The reason for why my Pipeline was taking so long was discovered. I didn't set anything up for the types of authentication that I'll be using with Azure. In the SQL Connection String I was Authentication=ActiveDirectoryDefault, so I was seeing it go through a lot of connection types that don't apply to this project. The following shaved a second off the pipeline excution with 3 cities. 
 
 ```python
 #currently working on away to clean this up, but it does exclude the connection #types that I don't need to use during dev and prod. That is if its true that I'll be using ManagedIdentityCredential.
