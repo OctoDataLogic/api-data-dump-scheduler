@@ -7,7 +7,8 @@ import time
 import tomllib
 from dotenv import load_dotenv
 from mssql_python import OperationalError, connect, InternalError
-from azure.identity import DefaultAzureCredential
+# from azure.identity import DefaultAzureCredential
+from azure.identity import ChainedTokenCredential, AzureCliCredential, ManagedIdentityCredential
 import concurrent.futures
 
 SQL_QUERY = """
@@ -22,30 +23,45 @@ Values(?,?)
 """
 #TODO: create log folder if one doesn't exist
 
-def az_cred_type(mode) -> DefaultAzureCredential | None:
+# def az_cred_type(mode) -> DefaultAzureCredential | None:
+#     credential = None
+#     if (mode == 'dev'):
+#         credential = DefaultAzureCredential (
+#             exclude_environment_credential=True,
+#             exclude_workload_identity_credential=True,
+#             exclude_shared_token_cache_credential=True,
+#             exclude_visual_studio_code_credential=True,
+#             exclude_azure_powershell_credential=True,
+#             # exclude_azure_developer_cli_credential=True,
+#             exclude_broker_credential=True,
+#             exclude_managed_identity_credential=True
+#         )
+#     elif mode == 'prod':
+#         credential = DefaultAzureCredential (
+#                     exclude_environment_credential=True,
+#                     exclude_workload_identity_credential=True,
+#                     exclude_shared_token_cache_credential=True,
+#                     exclude_visual_studio_code_credential=True,
+#                     exclude_azure_powershell_credential=True,
+#                     exclude_azure_developer_cli_credential=True,
+#                     exclude_broker_credential=True,
+#                     # exclude_managed_identity_credential=True
+#                 )
+#     return credential
+
+def az_cred_type(mode, logger) -> ChainedTokenCredential | None:
     credential = None
     if (mode == 'dev'):
-        credential = DefaultAzureCredential (
-            exclude_environment_credential=True,
-            exclude_workload_identity_credential=True,
-            exclude_shared_token_cache_credential=True,
-            exclude_visual_studio_code_credential=True,
-            exclude_azure_powershell_credential=True,
-            # exclude_azure_developer_cli_credential=True,
-            exclude_broker_credential=True,
-            exclude_managed_identity_credential=True
+        credential = ChainedTokenCredential (
+            AzureCliCredential()
         )
     elif mode == 'prod':
-        credential = DefaultAzureCredential (
-                    exclude_environment_credential=True,
-                    exclude_workload_identity_credential=True,
-                    exclude_shared_token_cache_credential=True,
-                    exclude_visual_studio_code_credential=True,
-                    exclude_azure_powershell_credential=True,
-                    exclude_azure_developer_cli_credential=True,
-                    exclude_broker_credential=True,
-                    # exclude_managed_identity_credential=True
-                )
+        credential = ChainedTokenCredential (
+            ManagedIdentityCredential()
+        )
+    else:
+        raise ValueError(f'{mode} is invalid. Therefore, no Azure credential type was selected. Check the MODE variable in .env')
+
     return credential
 
 def load_logger() -> logging.Logger:
@@ -123,7 +139,7 @@ def main() -> int:
     logger = load_logger()
     config = load_config()
     load_dotenv()
-    credentials = az_cred_type(getenv('MODE'))
+    credentials = az_cred_type(getenv('MODE'), logger)
     logger.info('Starting application and loading environment')
     
     logger.debug('Instantiating Scheduler...')
