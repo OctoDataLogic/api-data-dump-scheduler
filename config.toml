@@ -22,3 +22,7 @@ lon=-89.40
 [end_points]
 current_weather_url = 'https://api.openweathermap.org/data/4.0/onecall/current'
 
+[additional_parameters]
+units = 'imperial' # standard, metric, imperial. standard is default.
+lang = 'en' #Optional. en is default. Won't be using unless not english
+
