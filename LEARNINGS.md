@@ -2,7 +2,7 @@
 ## December 28th, 2026
 ### Tonight's Learning ☕️
 #### Ruff - You helped me with the fail fast principal
-Installed the Ruff extension in VS Code to format my code easier. I wanted to adhere to PEP 8 as much as possible. There was a suggestion regarding not knowing if the SQL Connection String in .env is NONE or not. I learned that the fail fast principal applies here. It would be better to check in main these environment varibles and throw a ValueException if they are blank or null. This way the program will error out before it starts. Imagine making pancakes and not having flour. It would be better to know up front that you don't have it, so you don't start making them and become disappointed. If you know you don't have flour, you can plan to go shopping, not waste your time and make something else worthwhile.
+Installed the Ruff extension in VS Code to format my code easier. I wanted to adhere to PEP 8 as much as possible. There was a suggestion regarding not knowing if the SQL Connection String in .env is NONE or not. I learned that the fail fast principal applies here. It would be better to check in main these environment varibles and throw a ValueError if they are blank or null. This way the program will error out before it starts. Imagine making pancakes and not having flour. It would be better to know up front that you don't have it, so you don't start making them and become disappointed. If you know you don't have flour, you can plan to go shopping, not waste your time and make something else worthwhile.
 
 ## December 27th, 2026
 ### Last Night's Learning ☕️
