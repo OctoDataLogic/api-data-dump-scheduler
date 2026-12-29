@@ -90,7 +90,7 @@ def sql_temp_insert(timestamp, temp, sql_connection_string, credentials, logger)
     try:
         with connect(
             connection_str=sql_connection_string, token_provider=credentials
-        ) as conn:  # type: ignore
+        ) as conn:  
             with conn.cursor() as cursor:
                 cursor.execute(SQL_INSERT, [temp, timestamp])
                 conn.commit()
