@@ -78,8 +78,8 @@ def get_current_temp(
         temp = data.get("data")[0]["temp"]
         logger.debug("End API Call")
         return timestamp, temp
-    except (requests.RequestException, LookupError, TypeError) as error:
-        logger.exception(error)
+    except (requests.RequestException, LookupError, TypeError):
+        logger.exception("Weather API GET failed")
         raise
 
 
