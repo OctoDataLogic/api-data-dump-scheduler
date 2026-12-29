@@ -60,14 +60,14 @@ def load_config() -> dict:
 
 
 def get_current_temp(
-    lat, lon, measurement_units, current_weather_url, logger
+    lat, lon, measurement_units, weather_api_key,current_weather_url, logger
 ) -> tuple[int, float]:
     logger.debug("Start API Call")
     params = {
         "lat": lat,
         "lon": lon,
         "units": measurement_units,
-        "appid": getenv("APPID"), #TODO: This should be checked in main too
+        "appid": weather_api_key,
     }
     try:
         logger.debug(f"Making get request to {current_weather_url}")
@@ -105,13 +105,14 @@ def sql_temp_insert(timestamp, temp, sql_connection_string, credentials, logger)
 
 
 def process_location(
-    location, current_weather_url, measurement_units,sql_connection_string, credentials, logger
+    location, current_weather_url, measurement_units,sql_connection_string, credentials, weather_api_key, logger
 ):
     logger.debug(location["name"], location["coor"]["lat"], location["coor"]["lon"])
     timestamp, temp = get_current_temp(
         location["coor"]["lat"],
         location["coor"]["lon"],
         measurement_units,
+        weather_api_key,
         current_weather_url,
         logger,
     )
@@ -119,7 +120,7 @@ def process_location(
     sql_temp_insert(timestamp, temp, sql_connection_string, credentials, logger)
 
 
-def etl_run(locations, current_weather_url, measurement_units, sql_connection_string, credentials, logger):
+def etl_run(locations, current_weather_url, measurement_units, sql_connection_string, credentials, weather_api_key, logger):
     with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
         jobs = {
             executor.submit(
@@ -129,6 +130,7 @@ def etl_run(locations, current_weather_url, measurement_units, sql_connection_st
                 measurement_units,
                 sql_connection_string,
                 credentials,
+                weather_api_key,
                 logger
             ): location
             for location in locations
@@ -155,6 +157,10 @@ def main() -> int:
         if sql_connection_string == None or sql_connection_string == '':
             raise ValueError('The SQL_CONNECTION_STRING string is missing')
 
+        weather_api_key = getenv("APPID")
+        if weather_api_key == None or weather_api_key == '':
+                    raise ValueError('The APPID string is missing')
+
         logger.debug("Instantiating Scheduler...")
         s = sched.scheduler(time.time, time.sleep)
         logger.info("Schedule Delay for 10 Seconds.")
@@ -169,6 +175,7 @@ def main() -> int:
                 config["additional_parameters"]["units"],
                 sql_connection_string,
                 credentials,
+                weather_api_key,
                 logger,
             ),
         )  # 10 seconds
