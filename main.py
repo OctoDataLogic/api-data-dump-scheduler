@@ -67,7 +67,7 @@ def get_current_temp(
         "lat": lat,
         "lon": lon,
         "units": measurement_units,
-        "appid": weather_api_key,
+        "appid": weather_api_key
     }
     try:
         logger.debug(f"Making get request to {current_weather_url}")
