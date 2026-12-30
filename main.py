@@ -4,6 +4,7 @@ import sched
 import sys
 import time
 import tomllib
+from dataclasses import dataclass, field
 from os import getenv
 
 import requests
@@ -26,6 +27,76 @@ OUTPUT INSERTED.temperature
 Values(?,?)
 """
 # TODO: create log folder if one doesn't exist
+
+@dataclass(frozen=True)
+class Location:
+    name: str
+    lat: float
+    lon: float
+
+@dataclass(frozen=True)
+class Settings:
+    sql_connection_string: str 
+    appid: str = field(repr=False)
+    mode: str
+    current_weather_url: str
+    units: str
+    locations: list[Location]
+
+def load_all_settings() -> Settings:
+    config = load_config()
+    load_dotenv()
+
+    sql_connection_string = getenv('SQL_CONNECTION_STRING')
+    if sql_connection_string == None or sql_connection_string == '':
+        raise ValueError('The SQL_CONNECTION_STRING is missing')
+
+    appid = getenv("APPID")
+    if appid == None or appid == '':
+        raise ValueError('The APPID is missing')
+    
+    mode = getenv("MODE")
+    if mode != 'dev' and mode != 'prod':
+        raise ValueError(f'MODE is value: {mode}. The mode is missing or an incorrect value')
+
+    current_weather_url = config.get('end_points', {}).get('current_weather_url')
+    if current_weather_url == None or current_weather_url == '':
+        raise ValueError(f'current_weather_url is value: {current_weather_url}. The current_weather_url is missing or an incorrect value')
+
+    units = config.get('additional_parameters', {}).get('units')
+    if units == None or units == '':
+        raise ValueError('The units are missing')
+
+    #lang is skipped for now
+    
+    locations = config.get('location', {})
+    checked_locations = []
+    for location in locations:
+        name = location.get('name')
+        lat = location.get('coor',{}).get('lat')
+        lon = location.get('coor',{}).get('lon')
+        
+        if name == None or name == '':
+            raise ValueError(f'Received value for a location name of {name}. A name for each location is required')
+        if lat == None or lat == '':
+            raise ValueError(f'lat for {name} is missing.')
+        if lon == None or lon == '':
+            raise ValueError(f'lon for {name} is missing.')
+        
+        lat = float(location.get('coor',{}).get('lat'))
+        lon = float(location.get('coor',{}).get('lon'))
+        checked_locations.append(Location(name=name, lat=lat, lon=lon))
+
+    settings = Settings(sql_connection_string=sql_connection_string,
+             appid=appid,
+             mode=mode,
+             current_weather_url=current_weather_url,
+             units=units,locations=checked_locations)
+    return settings
+
+
+    
+    
 
 
 def az_cred_type(mode) -> ChainedTokenCredential | None:
@@ -105,35 +176,32 @@ def sql_temp_insert(timestamp, temp, sql_connection_string, credentials, logger)
 
 
 def process_location(
-    location, current_weather_url, measurement_units,sql_connection_string, credentials, weather_api_key, logger
+    location, settings, credentials,  logger
 ):
-    logger.debug(location["name"], location["coor"]["lat"], location["coor"]["lon"])
+    logger.debug(location.name, location.lat, location.lon)
     timestamp, temp = get_current_temp(
         location["coor"]["lat"],
         location["coor"]["lon"],
-        measurement_units,
-        weather_api_key,
-        current_weather_url,
+        settings.units,
+        settings.appid,
+        settings.current_weather_url,
         logger,
     )
     logger.debug("Insert Starting...")
-    sql_temp_insert(timestamp, temp, sql_connection_string, credentials, logger)
+    sql_temp_insert(timestamp, temp, settings.sql_connection_string, credentials, logger)
 
 
-def etl_run(locations, current_weather_url, measurement_units, sql_connection_string, credentials, weather_api_key, logger):
+def etl_run(settings, credentials,  logger):
     with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
         jobs = {
             executor.submit(
                 process_location,
                 location,
-                current_weather_url,
-                measurement_units,
-                sql_connection_string,
+                settings,
                 credentials,
-                weather_api_key,
                 logger
             ): location
-            for location in locations
+            for location in settings.locations
         }
         for job, city in jobs.items():
             try:
@@ -149,33 +217,19 @@ def main() -> int:
     logger = load_logger()
     try:
         logger.info("Starting application and loading environment")
-        config = load_config()
-        load_dotenv()
-        credentials = az_cred_type(getenv("MODE"))
-        
-        sql_connection_string = getenv('SQL_CONNECTION_STRING')
-        if sql_connection_string == None or sql_connection_string == '':
-            raise ValueError('The SQL_CONNECTION_STRING string is missing')
-
-        weather_api_key = getenv("APPID")
-        if weather_api_key == None or weather_api_key == '':
-                    raise ValueError('The APPID string is missing')
-
+        settings = load_all_settings()
+        credentials = az_cred_type(settings.mode)
         logger.debug("Instantiating Scheduler...")
         s = sched.scheduler(time.time, time.sleep)
         logger.info("Schedule Delay for 10 Seconds.")
-        logger.debug(config["location"])
+        logger.debug(settings.locations)
         s.enter(
             10,
             1,
             etl_run,
             argument=(
-                config["location"],
-                config["end_points"]["current_weather_url"],
-                config["additional_parameters"]["units"],
-                sql_connection_string,
+                settings,
                 credentials,
-                weather_api_key,
                 logger,
             ),
         )  # 10 seconds
