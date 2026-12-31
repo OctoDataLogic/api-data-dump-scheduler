@@ -15,7 +15,7 @@ if mode != 'dev' or mode != 'prod':
 ```
 Notice how the logical operator "or" is between the 2 conditions checking for an invaild value for mode. After reviewing this, I realized that this doesn't do what I want at all. If mode is not dev or mode is not prod then raise the error doesn't make sense. It would evaluate to true in all the cases that I can think of. However, if I change this to "and", I know that if the value isn't dev and if it isn't prod, then throw the error. It's wise to test these cases to ensure what you wrote is what you intended the result to be.
 
-####Dictionary value access vs. Object value access
+#### Dictionary value access vs. Object value access
 We'll get the easy one out of the way. An objects values are accesses with a dot. Example: location.name
 
 On the other hand, Dictionary values can be accessed 2 ways and in some situations, one method is better than the other. First of all, why do I care? Well, if you want to use a .toml file for your configuration. Knowing how to access the values is important. Using brackets sometimes will throw a KeyError if the key must be there. Example, settings['location']. If settings doesn't have a location key, it will throw the KeyError. The other way is to try to access the key's value through the .get() method. If the key doesn't exist, this method will return None. You could then check if None was returned and handle that case however you'd like. It gives you more control.
@@ -28,7 +28,7 @@ One other thing, you can chain .get() together to get nested values, but you can
 config.get('additional_parameters', {}).get('units')
 ```
 
-This checks for the key additional_parameters, if it exists, it then checks for units and returns the unit's value. The second argument in the first .get() is the value that is returned if additional_parameters is not valid key. It'll exist as None gracefully.
+This checks for the key additional_parameters, if it exists, it then checks for units and returns the unit's value. The second argument in the first .get() is the value that is returned if additional_parameters is not valid key. It'll exist as None gracefully if units is also not in there.
 
 I want to be able to choose when something crashes and what the exeception says, so it can be handled properly compared to being at the mercy of a built in Exception. Its a better user experience. 
 
