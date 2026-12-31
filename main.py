@@ -36,7 +36,7 @@ class Location:
 
 @dataclass(frozen=True)
 class Settings:
-    sql_connection_string: str 
+    sql_connection_string: str = field(repr=False)
     appid: str = field(repr=False)
     mode: str
     current_weather_url: str
@@ -94,11 +94,6 @@ def load_all_settings() -> Settings:
              units=units,locations=checked_locations)
     
     return settings
-
-
-    
-    
-
 
 def az_cred_type(mode) -> ChainedTokenCredential | None:
     credential = None
@@ -179,10 +174,10 @@ def sql_temp_insert(timestamp, temp, sql_connection_string, credentials, logger)
 def process_location(
     location, settings, credentials,  logger
 ):
-    logger.debug(location.name, location.lat, location.lon)
+    logger.debug(f'{location.name}found latitude of {location.lat} and longitude of {location.lon}')
     timestamp, temp = get_current_temp(
-        location["coor"]["lat"],
-        location["coor"]["lon"],
+        location.lat,
+        location.lon,
         settings.units,
         settings.appid,
         settings.current_weather_url,
@@ -204,12 +199,12 @@ def etl_run(settings, credentials,  logger):
             ): location
             for location in settings.locations
         }
-        for job, city in jobs.items():
+        for job, location in jobs.items():
             try:
                 job.result()
-                logger.info(f"{city['name']} written")
+                logger.info(f"{location.name} written")
             except Exception: 
-                logger.exception(f"{city['name']} not written")
+                logger.exception(f"{location.name} not written")
 
     print("Pipeline completed")
 
