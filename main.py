@@ -92,6 +92,7 @@ def load_all_settings() -> Settings:
              mode=mode,
              current_weather_url=current_weather_url,
              units=units,locations=checked_locations)
+    
     return settings
 
 
