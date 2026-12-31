@@ -3,8 +3,6 @@ import logging
 import sched
 import sys
 import time
-import tomllib
-from os import getenv
 
 import requests
 from azure.identity import (
@@ -12,8 +10,9 @@ from azure.identity import (
     ChainedTokenCredential,
     ManagedIdentityCredential,
 )
-from dotenv import load_dotenv
 from mssql_python import InternalError, OperationalError, connect
+
+from configs import load_all_configs
 
 SQL_QUERY = """
 SELECT *
@@ -25,8 +24,8 @@ INSERT INTO dbo.weather_observations (temperature, observed_at)
 OUTPUT INSERTED.temperature
 Values(?,?)
 """
-# TODO: create log folder if one doesn't exist
 
+# TODO: create log folder if one doesn't exist
 
 def az_cred_type(mode) -> ChainedTokenCredential | None:
     credential = None
@@ -50,14 +49,6 @@ def load_logger() -> logging.Logger:
         format="%(asctime)s %(levelname)s %(name)s: %(message)s",
     )
     return logger
-
-
-def load_config() -> dict:
-    config = None
-    with open("config.toml", "rb") as f:
-        config = tomllib.load(f)
-    return config
-
 
 def get_current_temp(
     lat, lon, measurement_units, weather_api_key,current_weather_url, logger
@@ -105,42 +96,39 @@ def sql_temp_insert(timestamp, temp, sql_connection_string, credentials, logger)
 
 
 def process_location(
-    location, current_weather_url, measurement_units,sql_connection_string, credentials, weather_api_key, logger
+    location, settings, credentials,  logger
 ):
-    logger.debug(location["name"], location["coor"]["lat"], location["coor"]["lon"])
+    logger.debug(f'{location.name}found latitude of {location.lat} and longitude of {location.lon}')
     timestamp, temp = get_current_temp(
-        location["coor"]["lat"],
-        location["coor"]["lon"],
-        measurement_units,
-        weather_api_key,
-        current_weather_url,
+        location.lat,
+        location.lon,
+        settings.units,
+        settings.appid,
+        settings.current_weather_url,
         logger,
     )
     logger.debug("Insert Starting...")
-    sql_temp_insert(timestamp, temp, sql_connection_string, credentials, logger)
+    sql_temp_insert(timestamp, temp, settings.sql_connection_string, credentials, logger)
 
 
-def etl_run(locations, current_weather_url, measurement_units, sql_connection_string, credentials, weather_api_key, logger):
+def etl_run(settings, credentials,  logger):
     with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
         jobs = {
             executor.submit(
                 process_location,
                 location,
-                current_weather_url,
-                measurement_units,
-                sql_connection_string,
+                settings,
                 credentials,
-                weather_api_key,
                 logger
             ): location
-            for location in locations
+            for location in settings.locations
         }
-        for job, city in jobs.items():
+        for job, location in jobs.items():
             try:
                 job.result()
-                logger.info(f"{city['name']} written")
+                logger.info(f"{location.name} written")
             except Exception: 
-                logger.exception(f"{city['name']} not written")
+                logger.exception(f"{location.name} not written")
 
     print("Pipeline completed")
 
@@ -149,33 +137,19 @@ def main() -> int:
     logger = load_logger()
     try:
         logger.info("Starting application and loading environment")
-        config = load_config()
-        load_dotenv()
-        credentials = az_cred_type(getenv("MODE"))
-        
-        sql_connection_string = getenv('SQL_CONNECTION_STRING')
-        if sql_connection_string == None or sql_connection_string == '':
-            raise ValueError('The SQL_CONNECTION_STRING string is missing')
-
-        weather_api_key = getenv("APPID")
-        if weather_api_key == None or weather_api_key == '':
-                    raise ValueError('The APPID string is missing')
-
+        settings = load_all_configs()
+        credentials = az_cred_type(settings.mode)
         logger.debug("Instantiating Scheduler...")
         s = sched.scheduler(time.time, time.sleep)
         logger.info("Schedule Delay for 10 Seconds.")
-        logger.debug(config["location"])
+        logger.debug(settings.locations)
         s.enter(
             10,
             1,
             etl_run,
             argument=(
-                config["location"],
-                config["end_points"]["current_weather_url"],
-                config["additional_parameters"]["units"],
-                sql_connection_string,
+                settings,
                 credentials,
-                weather_api_key,
                 logger,
             ),
         )  # 10 seconds
